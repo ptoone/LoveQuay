@@ -1,0 +1,18 @@
+# The citizen log. Copy this file to tools/local/citizens.csv and edit it there.
+#
+# tools/local/ is gitignored, and tools/sync_citizens.py refuses to read a log
+# that git does not ignore. Everything committed to this repo is served
+# publicly at lovequay.com, and a list of valid card numbers is the one secret
+# in this system: anyone holding it could print a card that verifies.
+#
+# Only status, issued and renews are sent to KV. holder, email and note never
+# leave your machine.
+#
+# status must be exactly active or inactive. To revoke, set inactive and sync.
+#
+#   python tools/sync_citizens.py            # show what would change
+#   python tools/sync_citizens.py --apply    # write it
+#
+number,status,issued,renews,holder,email,note
+LQ-3KQ7-T2MH,active,2026-01-15,2027-01-15,Example Person,example@lovequay.com,founding
+LQ-7W2P-H9DF,inactive,2026-02-02,,Someone Else,,lapsed Nov 2026

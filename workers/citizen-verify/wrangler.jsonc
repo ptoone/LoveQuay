@@ -5,8 +5,13 @@
 	"upload_source_maps": true,
 	// WHMCS_IDENTIFIER, WHMCS_SECRET and WHMCS_API_URL are secrets and are set
 	// with `wrangler secret put`. They must never appear in this file.
-	// card:<8 chars> -> { "serviceid": 1234 }
-	// Written when a card is issued. Holds no name, no email, no address.
+	// card:<8 chars> -> { "status": "active", "issued": "...", "renews": "..." }
+	//                 or { "serviceid": 1234 }
+	//
+	// The first shape is the hand-kept log, synced in by tools/sync_citizens.py
+	// from a CSV that never enters this repo. The second defers to WHMCS. Either
+	// way the value holds no name, no email and no address, so a leak of this
+	// namespace reveals which numbers exist and nothing about who holds them.
 	"kv_namespaces": [
 		{
 			"binding": "CARDS",

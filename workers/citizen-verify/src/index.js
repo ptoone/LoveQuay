@@ -172,9 +172,35 @@ export default {
       return json({ status: 'unavailable' }, 503, origin);
     }
 
-    if (!record || !record.serviceid) {
+    if (!record || (!record.status && !record.serviceid)) {
       console.log(JSON.stringify({ event: 'verify', id, result: 'unknown' }));
       const body = { id, status: 'unknown' };
+      ctx.waitUntil(cache.put(cacheKey, new Response(JSON.stringify(body), {
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' },
+      })));
+      return json(body, 200, origin);
+    }
+
+    // A record that carries its own status is the hand-kept log: the CSV on the
+    // operator's machine is the source of truth, synced in by
+    // tools/sync_citizens.py, and no third party is asked. A record with a
+    // serviceid instead is the WHMCS path below. Both can be in the namespace
+    // at once — status wins, because it was written by a person on purpose.
+    //
+    // There is a real difference in what the two answers mean. WHMCS is live:
+    // a subscription that lapsed this morning reads inactive this afternoon. A
+    // hand-kept record is as current as the last sync, so it says what the
+    // operator last wrote down and no more. That is the honest trade for not
+    // handing a third party's credentials to an edge worker, and it is fine
+    // for a membership that turns over once a year.
+    if (record.status) {
+      const active = String(record.status).toLowerCase() === 'active';
+      const body = {
+        id,
+        status: active ? 'active' : 'inactive',
+        ...(active && record.renews ? { renews: record.renews } : {}),
+      };
+      console.log(JSON.stringify({ event: 'verify', id, result: body.status, source: 'log' }));
       ctx.waitUntil(cache.put(cacheKey, new Response(JSON.stringify(body), {
         headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' },
       })));
