@@ -4,11 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check a citizen card — LoveQuay</title>
-<meta name="description" content="Type a LoveQuay citizen card number or scan the code on the card to check whether it is valid and the subscription behind it is active.">
-
-<!-- Unlisted while this is being worked out. Delete this line and add the page
-     to the nav, the footer and sitemap.xml to publish. -->
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Type a LoveQuay citizen card number or scan the code on the card to check whether it was issued and the register still lists it as active.">
 
 <meta name="theme-color" content="#082A65">
 
@@ -40,6 +36,7 @@
         <li class="nav-item"><a class="nav-link" href="index.html">The Pier</a></li>
         <li class="nav-item"><a class="nav-link" href="swim.html">Swim Safely</a></li>
         <li class="nav-item"><a class="nav-link" href="friends.html">Friends of Love Quay</a></li>
+        <li class="nav-item"><a class="nav-link" aria-current="page" href="republic.html">The Republic</a></li>
         <li class="nav-item"><a class="nav-link" href="gallery.html">Media</a></li>
         <li class="nav-item"><a class="nav-link" href="https://news.lovequay.com">News</a></li>
       </ul>
@@ -58,7 +55,7 @@
         <h1 style="color:#fff">Check a citizen card.</h1>
         <p class="mt-3" style="color:rgba(255,255,255,.86);font-size:clamp(1.05rem,1.5vw,1.28rem)">
           Type the number from the front of the card, or scan the code on the back.
-          The answer comes from the billing system, so it is current.</p>
+          The answer comes from the register of issued cards.</p>
       </div>
     </div>
   </div>
@@ -87,7 +84,7 @@
         <div id="lqScanWrap">
           <video id="lqScanVideo" playsinline muted></video>
           <p class="verify-hint">Hold the code on the back of the card inside the frame.
-            <button type="button" class="btn btn-ghost btn-sm mt-2" id="lqScanStop">Stop the camera</button>
+            <button type="button" class="btn btn-outline-navy btn-sm mt-2" id="lqScanStop">Stop the camera</button>
           </p>
         </div>
 
@@ -101,8 +98,10 @@
       <div class="col-lg-5">
         <div class="card-lq">
           <h3>What a green answer means</h3>
-          <p class="mt-3">That this card number exists and the subscription behind it is paid and
-            active today. Nothing more.</p>
+          <p class="mt-3">That this card number was issued, and that the register of issued
+            cards still lists it as active. Nothing more.</p>
+          <p>The register is kept by hand and updated when a subscription starts or ends, so it is
+            right as of the last update rather than right to the minute.</p>
           <p class="mb-0">It is not proof of identity, and it does not entitle the holder to
             anything at the water. <strong>Nobody needs a card to swim here.</strong></p>
         </div>
@@ -152,7 +151,7 @@
 <footer class="lq-footer">
   <div class="container">
     <div class="row g-4">
-      <div class="col-lg-5">
+      <div class="col-lg-4">
         <img class="lq-footer__logo" src="assets/brand/logo-swimmer-horizontal-white.svg" alt="LoveQuay Swim Pier" width="2610" height="1040">
         <p>A 400-metre quay running west out of Toronto's Inner Harbour into clean, deep, open water.
           Not owned, maintained, or supervised by anyone. Swim at your own risk, and keep it beautiful.</p>
@@ -201,7 +200,7 @@
           </li>
         </ul>
       </div>
-      <div class="col-6 col-lg-2 offset-lg-1">
+      <div class="col-6 col-lg-2">
         <h4>Media</h4>
         <ul>
           <li><a href="index.html">Overview</a></li>
@@ -226,6 +225,16 @@
           <li><a href="friends.html">Friends of Love Quay</a></li>
           <li><a href="friends.html#cleanups">Cleanups</a></li>
           <li><a href="friends.html#contact">Get in touch</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>The Republic</h4>
+        <ul>
+          <li><a href="republic.html">The one article</a></li>
+          <li><a href="anthem.html">Anthem</a></li>
+          <li><a href="citizenship.html">Citizenship</a></li>
+          <li><a href="citizenship-swim-safety-test.html">Swim safety test</a></li>
+          <li><a href="verify.html">Check a card</a></li>
         </ul>
       </div>
     </div>

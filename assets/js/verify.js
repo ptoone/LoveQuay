@@ -1,12 +1,16 @@
 /* Citizen card verification form.
  *
  * The number is checked for shape here, in the browser, so an obvious typo
- * never reaches the server. Whether a card was actually issued, and whether the
- * subscription behind it is still paid, is only ever answered by the API.
+ * never reaches the server. Whether a card was actually issued, and whether it
+ * still stands, is only ever answered by the API.
+ *
+ * The API reads a register kept by hand and synced up by tools/sync_citizens.py,
+ * so an answer is as current as the last sync rather than live off a billing
+ * system. The page says so rather than implying otherwise.
  *
  * Four outcomes, and the fourth is the one that matters:
- *   active     the card exists and the subscription is paid
- *   inactive   the card exists, the subscription is not currently active
+ *   active     the card was issued and the register still lists it
+ *   inactive   the card was issued, the register does not list it as active
  *   unknown    no card with that number
  *   unsure     we could not ask. NOT the same as unknown, and never shown as if
  *              it were — somebody checking a card at the water needs to be able
@@ -37,8 +41,8 @@
   var scanning = false;
 
   var STATES = {
-    active: ['active', '✓ Valid', 'This card exists and the subscription behind it is paid and active.'],
-    inactive: ['inactive', '● Not active', 'This card number was issued, but the subscription behind it is not active right now. It may have lapsed or been cancelled.'],
+    active: ['active', '✓ Valid', 'This card was issued, and the register lists it as active.'],
+    inactive: ['inactive', '● Not active', 'This card number was issued, but the register does not list it as active. It may have lapsed or been withdrawn.'],
     unknown: ['unknown', '✕ No such card', 'No card has ever been issued with this number.'],
     unsure: ['unsure', '— Could not check', 'The verification service could not be reached. This does not mean the card is fake — it means we could not ask. Try again in a moment.'],
     malformed: ['unknown', '✕ Not a card number', 'That is not a well-formed LoveQuay card number. Check for a mistyped character.']

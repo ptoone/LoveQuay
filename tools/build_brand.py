@@ -494,6 +494,14 @@ def main():
     write("logo-swimmer-inline.svg", inline(swim, SIGN, L, box_fn=SB))
     write("logo-swimmer-inline-white.svg", inline(swim_rev, WHITE, L, box_fn=SB))
 
+    # The bare mark on a dark ground, for navy bands that carry their own
+    # heading and have no need of the wordmark a second time. This is the
+    # analogue of mark-reversed.svg, which did that job for the heart.
+    sw, sx, sy, sww, swh = swimmer_box(H)
+    write("logo-swimmer-reversed.svg",
+          svg(swimmer(0, 0, sw, H, SWIM_REV), sx, sy, sww, swh,
+              "The LoveQuay mark, reversed"))
+
     # favicon.svg is the site's icon by name, and the site's icon is now the
     # swimmer, so this file carries the swimmer and the heart tile keeps its
     # old art under -heart. Everything downstream - favicon.ico, the apple
