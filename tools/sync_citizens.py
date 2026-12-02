@@ -70,6 +70,12 @@ BODY = 7
 STATUSES = ("active", "inactive")
 TO_KV = ("status", "issued", "renews")          # everything else stays local
 
+# The numbers in tools/citizens.example.csv. That file is committed, so it is
+# readable at lovequay.com/tools/citizens.example.csv — syncing it unedited
+# would publish two working cards. Refused by name rather than trusted to be
+# noticed, because the copy-the-template-and-forget path is the obvious one.
+EXAMPLES = {"3KQ7T2MH", "7W2PH9DF"}
+
 
 def check_char(body):
     return ALPHABET[sum(ALPHABET.index(c) * (i + 1) for i, c in enumerate(body)) % 31]
@@ -198,6 +204,12 @@ def read_log(path):
                 problems.append("line %d: %s is already on line %d" % (n, pretty(d), seen[d]))
                 continue
             seen[d] = n
+
+            if d in EXAMPLES:
+                problems.append("line %d: %s is one of the numbers from "
+                                "tools/citizens.example.csv, which is published on the site. "
+                                "Delete the example rows." % (n, pretty(d)))
+                continue
 
             status = (row.get("status") or "").strip().lower()
             if status not in STATUSES:
