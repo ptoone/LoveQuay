@@ -1,9 +1,18 @@
 """Push the hand-kept citizen log into the verification KV namespace.
 
+    python tools/sync_citizens.py --new             # mint a number into the log
+    python tools/sync_citizens.py --new 5           # or five
     python tools/sync_citizens.py                   # show what would change
     python tools/sync_citizens.py --apply           # write it
     python tools/sync_citizens.py --apply --prune   # and delete what the log dropped
     python tools/sync_citizens.py --check LQ-1234-5678
+
+Issuing a card is two steps: mint the number, then sync. --new appends a row
+with today's date and status active, and you fill in the holder and the renewal
+date by hand. Do not invent numbers — the last character is a checksum over the
+other seven, so a number you made up will almost certainly be rejected, and
+that rejection is the only thing standing between a typo and a card that can
+never be verified.
 
 The log is a CSV you edit by hand. It lives at tools/local/citizens.csv, which
 is gitignored, and this script refuses to read a log that git does not ignore.
@@ -53,6 +62,7 @@ import io
 import json
 import os
 import re
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -106,6 +116,24 @@ def parse_card(raw):
 
 def pretty(d):
     return "LQ-%s-%s" % (d[:4], d[4:])
+
+
+def mint(taken):
+    """A fresh card number that is not already in the log.
+
+    secrets, not random: the number is the only thing standing between a
+    stranger and a card that verifies, so it must not be guessable from the
+    ones already issued. 31^7 is about 27 billion bodies, and the checker is
+    rate limited, so scanning for a live one is not a practical attack.
+
+    The check character is then arithmetic, not a choice — see lqid.js for why
+    31 being prime makes it catch every single-character slip and every
+    transposition of two neighbours."""
+    while True:
+        body = "".join(secrets.choice(ALPHABET) for _ in range(BODY))
+        d = body + check_char(body)
+        if d not in taken and d not in EXAMPLES:
+            return d
 
 
 # ------------------------------------------------------------------ safety ---
@@ -273,7 +301,36 @@ def main():
                     help="also delete KV keys the log no longer lists")
     ap.add_argument("--check", metavar="NUMBER",
                     help="validate one number locally and exit; touches nothing")
+    ap.add_argument("--new", nargs="?", type=int, const=1, metavar="N",
+                    help="mint N unused card numbers and append them to the log "
+                         "as active, then exit without syncing")
     args = ap.parse_args()
+
+    if args.new is not None:
+        if args.new < 1 or args.new > 200:
+            sys.exit("--new takes 1 to 200.")
+        rows, problems = read_log(args.log)
+        if problems:
+            print("Fix the log first — minting into a log with problems would "
+                  "bury them.\n")
+            for p in problems:
+                print("  " + p)
+            sys.exit(1)
+        import datetime
+        today = datetime.date.today().isoformat()
+        minted = []
+        for _ in range(args.new):
+            d = mint(set(rows) | set(minted))
+            minted.append(d)
+        with io.open(args.log, "a", encoding="utf-8", newline="") as fh:
+            for d in minted:
+                fh.write("%s,active,%s,,,,\n" % (pretty(d), today))
+        print("Added %d to %s:\n" % (len(minted), os.path.relpath(args.log, ROOT)))
+        for d in minted:
+            print("  " + pretty(d))
+        print("\nFill in the holder, email and renewal date, then sync:"
+              "\n  python tools/sync_citizens.py --apply")
+        return
 
     if args.check:
         d = parse_card(args.check)
