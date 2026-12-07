@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Issue a citizen card — LoveQuay</title>
+<meta name="theme-color" content="#082A65">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#082A65; --navy-deep:#051B44; --basin:#0056B8; --water:#007FFF;
+    --blue-lt:#5CA8FF; --sign:#FE010F; --sand:#F4F1E6; --ink:#101B2D;
+    --line:#D7E3F3; --dim:#5A6A80; --ok:#0a7d33; --ok-bg:#e7f6ec;
+    --off:#8a6d00; --off-bg:#fbf4dc; --bad:#b11021; --bad-bg:#fdeaec;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,sans-serif; color:var(--ink);
+         background:radial-gradient(circle at 50% -10%,#fff 0%,#e6edf6 70%); min-height:100vh; }
+  .wrap { max-width:720px; margin:0 auto; padding:28px 18px 80px; }
+  header.top { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  header.top img { width:46px; height:46px; }
+  header.top h1 { font-family:Poppins,sans-serif; font-weight:800; font-size:22px;
+                  letter-spacing:-.01em; margin:0; color:var(--navy); }
+  .sub { color:var(--dim); font-size:14px; margin:0 0 22px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px;
+          padding:20px; margin:0 0 18px; box-shadow:0 10px 30px -20px rgba(8,42,101,.5); }
+  h2 { font-family:Poppins,sans-serif; font-weight:700; font-size:16px; margin:0 0 14px; color:var(--navy); }
+  label { display:block; font-size:12px; font-weight:700; letter-spacing:.06em;
+          text-transform:uppercase; color:var(--dim); margin:0 0 6px; }
+  input[type=text],input[type=password],input[type=date] {
+    width:100%; font:inherit; font-size:16px; padding:11px 13px; border:1.5px solid var(--line);
+    border-radius:10px; background:#fbfdff; color:var(--ink); }
+  input:focus { outline:none; border-color:var(--water); box-shadow:0 0 0 3px rgba(0,127,255,.15); }
+  .mono { font-family:'Roboto Mono',monospace; letter-spacing:.04em; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+  .row > div { flex:1; min-width:150px; }
+  button { font:inherit; font-weight:700; cursor:pointer; border:none; border-radius:10px;
+           padding:11px 18px; background:var(--navy); color:#fff; transition:filter .15s; }
+  button:hover { filter:brightness(1.1); }
+  button:disabled { opacity:.5; cursor:default; }
+  button.ghost { background:#eef3fa; color:var(--navy); }
+  button.danger { background:var(--bad-bg); color:var(--bad); }
+  button.sm { padding:7px 12px; font-size:13px; }
+  .hint { font-size:12.5px; color:var(--dim); margin:8px 0 0; }
+  .msg { margin:12px 0 0; padding:10px 13px; border-radius:10px; font-size:14px; display:none; }
+  .msg.show { display:block; }
+  .msg.err { background:var(--bad-bg); color:var(--bad); }
+  .msg.ok { background:var(--ok-bg); color:var(--ok); }
+  .hidden { display:none !important; }
+  /* issue result */
+  .result { text-align:center; padding:6px 0 2px; }
+  .result .num { font-family:'Roboto Mono',monospace; font-weight:700; font-size:34px;
+                 color:var(--navy); letter-spacing:.02em; }
+  .result canvas { margin:14px auto 6px; display:block; image-rendering:pixelated;
+                   border:8px solid #fff; border-radius:8px; box-shadow:0 2px 10px rgba(8,42,101,.2); }
+  .result a { color:var(--basin); font-size:13px; word-break:break-all; }
+  .result .btns { display:flex; gap:8px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+  /* list */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); }
+  th { font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--dim); }
+  td.num { font-family:'Roboto Mono',monospace; font-weight:700; color:var(--navy); white-space:nowrap; }
+  .pill { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.04em;
+          text-transform:uppercase; padding:3px 9px; border-radius:999px; }
+  .pill.active { background:var(--ok-bg); color:var(--ok); }
+  .pill.inactive { background:var(--off-bg); color:var(--off); }
+  .pill.whmcs { background:#e9eefc; color:var(--basin); }
+  .acts { display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap; }
+  .foot { color:var(--dim); font-size:12px; text-align:center; margin-top:26px; line-height:1.6; }
+  @media (max-width:560px){ th.hide-sm,td.hide-sm{ display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="assets/brand/logo-swimmer-square-256.png" alt="">
+    <h1>Citizen cards</h1>
+  </header>
+  <p class="sub">Issue and manage LoveQuay citizen numbers. This page writes only
+     the number and its status &mdash; no names, emails or addresses.</p>
+
+  <!-- ===== gate ===== -->
+  <section class="card" id="gate">
+    <h2>Unlock</h2>
+    <label for="token">Admin token</label>
+    <input type="password" id="token" autocomplete="current-password" placeholder="Paste the admin token">
+    <div class="row" style="margin-top:12px">
+      <div style="flex:0 0 auto"><button id="unlock">Unlock</button></div>
+      <label style="display:flex;align-items:center;gap:7px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink);margin:0">
+        <input type="checkbox" id="remember" checked style="width:auto"> Remember on this device
+      </label>
+    </div>
+    <div class="msg err" id="gateMsg"></div>
+    <p class="hint">The token is the Worker secret <span class="mono">ADMIN_TOKEN</span>. Nothing here
+       works without it, and it is never stored on the site &mdash; only in this browser if you tick the box.</p>
+  </section>
+
+  <!-- ===== console ===== -->
+  <div id="console" class="hidden">
+    <!-- issue -->
+    <section class="card">
+      <h2>Issue a number</h2>
+      <div class="row">
+        <div>
+          <label for="renews">Renews on (optional)</label>
+          <input type="date" id="renews">
+        </div>
+        <div style="flex:0 0 auto">
+          <label>&nbsp;</label>
+          <button id="issue">Mint &amp; issue</button>
+        </div>
+      </div>
+      <p class="hint">Leave the box to mint a fresh, checksum-valid number. To bless a number
+         you already have (e.g. a card you printed), type it under Advanced.</p>
+      <details style="margin-top:10px">
+        <summary style="cursor:pointer;font-size:13px;color:var(--basin)">Advanced &mdash; issue a specific number</summary>
+        <div style="margin-top:10px">
+          <label for="specid">Card number</label>
+          <input type="text" id="specid" class="mono" placeholder="LQ-XXXX-XXXX" autocapitalize="characters" autocomplete="off">
+          <button id="issueSpec" class="ghost sm" style="margin-top:10px">Issue this number</button>
+        </div>
+      </details>
+      <div class="msg" id="issueMsg"></div>
+      <div class="result hidden" id="result">
+        <div class="num" id="resNum"></div>
+        <canvas id="resQr" width="180" height="180"></canvas>
+        <div><a id="resLink" href="#" target="_blank" rel="noopener"></a></div>
+        <div class="btns">
+          <button class="ghost sm" id="copyNum">Copy number</button>
+          <button class="ghost sm" id="copyLink">Copy verify link</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- register -->
+    <section class="card">
+      <h2 style="display:flex;justify-content:space-between;align-items:center">
+        Register <button class="ghost sm" id="refresh">Refresh</button>
+      </h2>
+      <div class="msg" id="listMsg"></div>
+      <table id="tbl">
+        <thead><tr>
+          <th>Number</th><th>Status</th><th class="hide-sm">Issued</th><th class="hide-sm">Renews</th><th></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="hint" id="count"></p>
+    </section>
+
+    <div style="text-align:center"><button class="ghost sm" id="lock">Lock this page</button></div>
+  </div>
+
+  <p class="foot">
+    Changes reach the live check within a minute or two.<br>
+    WHMCS-backed numbers show here but are managed in billing, not on this page.
+  </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://api.lovequay.com';
+  var KEY = 'lq_admin_token';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function getToken() { return sessionTok || localStorage.getItem(KEY) || ''; }
+  var sessionTok = '';
+
+  function show(el, text, kind) {
+    el.textContent = text; el.className = 'msg show' + (kind ? ' ' + kind : '');
+  }
+  function hide(el) { el.className = 'msg'; }
+
+  async function api(path, opts) {
+    opts = opts || {};
+    var headers = { 'Authorization': 'Bearer ' + getToken() };
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    var r = await fetch(API + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    var data = {};
+    try { data = await r.json(); } catch (e) {}
+    if (r.status === 401) { lockOut(); throw new Error('Token rejected.'); }
+    if (!r.ok) throw new Error(prettyErr(data.error) || ('Error ' + r.status));
+    return data;
+  }
+  function prettyErr(code) {
+    return ({
+      bad_id: 'That is not a valid card number.',
+      whmcs_backed: 'That number is managed by billing (WHMCS).',
+      rate_limited: 'Too many requests — wait a minute.',
+      mint_failed: 'Could not mint a free number — try again.',
+      unauthorized: 'Token rejected.',
+    })[code] || code;
+  }
+
+  // ---- gate ----
+  function unlock() {
+    var tok = $('token').value.trim();
+    if (!tok) { show($('gateMsg'), 'Enter the token.', 'err'); return; }
+    if ($('remember').checked) localStorage.setItem(KEY, tok); else sessionTok = tok;
+    hide($('gateMsg'));
+    // validate by listing
+    loadList().then(function () {
+      $('gate').classList.add('hidden');
+      $('console').classList.remove('hidden');
+    }).catch(function (e) {
+      localStorage.removeItem(KEY); sessionTok = '';
+      show($('gateMsg'), e.message || 'Could not unlock.', 'err');
+    });
+  }
+  function lockOut() {
+    localStorage.removeItem(KEY); sessionTok = '';
+    $('console').classList.add('hidden');
+    $('gate').classList.remove('hidden');
+  }
+
+  // ---- issue ----
+  var lastNum = '', lastLink = '';
+  async function doIssue(body, btn) {
+    btn.disabled = true; hide($('issueMsg'));
+    try {
+      var d = await api('/v1/admin/issue', { method: 'POST', body: body });
+      lastNum = d.id; lastLink = d.verifyUrl;
+      $('resNum').textContent = d.id;
+      $('resLink').textContent = d.verifyUrl; $('resLink').href = d.verifyUrl;
+      $('result').classList.remove('hidden');
+      if (window.QRCode) {
+        QRCode.toCanvas($('resQr'), d.verifyUrl, { width: 180, margin: 1,
+          color: { dark: '#082A65', light: '#ffffff' } }, function () {});
+      }
+      show($('issueMsg'), (d.reissued ? 'Re-issued ' : 'Issued ') + d.id +
+        '. Live within a minute or two.', 'ok');
+      $('specid').value = '';
+      loadList();
+    } catch (e) {
+      show($('issueMsg'), e.message, 'err');
+    } finally { btn.disabled = false; }
+  }
+
+  // ---- list ----
+  async function loadList() {
+    var d = await api('/v1/admin/list');
+    var rows = $('rows'); rows.innerHTML = '';
+    (d.cards || []).forEach(function (c) {
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="num">' + c.id + '</td>' +
+        '<td><span class="pill ' + c.status + '">' + c.status + '</span></td>' +
+        '<td class="hide-sm">' + (c.issued || '—') + '</td>' +
+        '<td class="hide-sm">' + (c.renews || '—') + '</td>' +
+        '<td><div class="acts" data-id="' + c.id + '" data-status="' + c.status + '"></div></td>';
+      rows.appendChild(tr);
+      var acts = tr.querySelector('.acts');
+      if (c.status === 'active') acts.appendChild(mkBtn('Revoke', 'ghost sm', function () { revoke(c.id, 'inactive'); }));
+      if (c.status === 'inactive') acts.appendChild(mkBtn('Reactivate', 'ghost sm', function () { doIssue({ id: c.id }, document.createElement('button')); }));
+      if (c.status !== 'whmcs') acts.appendChild(mkBtn('Delete', 'danger sm', function () { revoke(c.id, 'delete'); }));
+    });
+    $('count').textContent = (d.cards || []).length + ' number(s) in the register.';
+    return d;
+  }
+  function mkBtn(text, cls, fn) {
+    var b = document.createElement('button'); b.textContent = text; b.className = cls;
+    b.addEventListener('click', fn); return b;
+  }
+  async function revoke(id, mode) {
+    if (mode === 'delete' && !confirm('Delete ' + id + '? "No such card" is what anyone checking it will then see. Prefer Revoke to keep the number reserved.')) return;
+    hide($('listMsg'));
+    try { await api('/v1/admin/revoke', { method: 'POST', body: { id: id, mode: mode } }); loadList(); }
+    catch (e) { show($('listMsg'), e.message, 'err'); }
+  }
+
+  function copy(text, btn) {
+    navigator.clipboard.writeText(text).then(function () {
+      var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1200);
+    });
+  }
+
+  // ---- wire up ----
+  $('unlock').addEventListener('click', unlock);
+  $('token').addEventListener('keydown', function (e) { if (e.key === 'Enter') unlock(); });
+  $('issue').addEventListener('click', function () {
+    var r = $('renews').value; doIssue(r ? { renews: r } : {}, $('issue'));
+  });
+  $('issueSpec').addEventListener('click', function () {
+    var id = $('specid').value.trim(); if (!id) { show($('issueMsg'), 'Enter a number.', 'err'); return; }
+    var r = $('renews').value; var body = { id: id }; if (r) body.renews = r;
+    doIssue(body, $('issueSpec'));
+  });
+  $('refresh').addEventListener('click', function () {
+    hide($('listMsg')); loadList().catch(function (e) { show($('listMsg'), e.message, 'err'); });
+  });
+  $('lock').addEventListener('click', lockOut);
+  $('copyNum').addEventListener('click', function () { copy(lastNum, this); });
+  $('copyLink').addEventListener('click', function () { copy(lastLink, this); });
+
+  // auto-unlock if a token is remembered
+  if (localStorage.getItem(KEY)) {
+    loadList().then(function () {
+      $('gate').classList.add('hidden'); $('console').classList.remove('hidden');
+    }).catch(function () { localStorage.removeItem(KEY); });
+  }
+})();
+</script>
+</body>
+</html>

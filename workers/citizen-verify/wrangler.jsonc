@@ -5,6 +5,10 @@
 	"upload_source_maps": true,
 	// WHMCS_IDENTIFIER, WHMCS_SECRET and WHMCS_API_URL are secrets and are set
 	// with `wrangler secret put`. They must never appear in this file.
+	//
+	// ADMIN_TOKEN is also a secret, set the same way. It gates the admin surface
+	// (/v1/admin/issue, /revoke, /list) used by lovequay.com/admin.html to issue
+	// numbers from a browser. Use a long random value, e.g. `openssl rand -base64 32`.
 	// card:<8 chars> -> { "status": "active", "issued": "...", "renews": "..." }
 	//                 or { "serviceid": 1234 }
 	//
