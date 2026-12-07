@@ -64,7 +64,24 @@ ts_semi = Typesetter(os.path.join(HERE, "Poppins-SemiBold.ttf"))
 ts_med = Typesetter(os.path.join(HERE, "Poppins-Medium.ttf"))
 ts_bold = Typesetter(os.path.join(HERE, "Poppins-ExtraBold.ttf"))
 
-SIGNATORIES = ["Steve Mann", "Perry Toone"]
+# The founding citizens. Each certificate is signed by two of them, so the
+# Republic issues a set of variants - one sheet per pairing.
+FOUNDERS = {
+    "steve":   "Steve Mann",
+    "perry":   "Perry Toone",
+    "alex":    "Alexander Vicol",
+    "rhyzome": "Rhyzome Adkisson",
+}
+# (left, right) signatory on each certificate; left is the earlier-listed name.
+PAIRS = [
+    ("steve", "perry"),
+    ("steve", "alex"),
+    ("steve", "rhyzome"),
+    ("perry", "alex"),
+    ("perry", "rhyzome"),
+]
+# Also written as certificate-citizen.svg, the name the print sheet links to.
+PRIMARY = ("steve", "perry")
 
 WARNINGS = []
 
@@ -184,7 +201,7 @@ def seal(cx, cy, r):
                           f'translate(0,{-radius:.3f})"><path d="{d}"/></g>')
         ang += step
 
-    mk, mh, mw = brand_art("mark-navy.svg", cx, cy - r * 0.40, height=r * 0.78)
+    mk, mh, mw = brand_art("logo-swimmer-navy.svg", cx, cy - r * 0.36, height=r * 0.72)
     return (
         f'<g opacity="0.92">'
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{NAVY}" stroke-width="1.6"/>'
@@ -210,21 +227,25 @@ def signature(cx, name, y_rule, width=180.0, role="Founding Citizen"):
     somebody actually put a pen on it."""
     out = (f'<rect x="{cx-width/2:.1f}" y="{y_rule:.1f}" width="{width:.1f}" height="0.9" '
            f'fill="{NAVY}" opacity="0.55"/>')
-    out += centred_fit(ts_semi, name.upper(), width * 0.52, y_rule + 15.0, NAVY, tracking=0.12, cx=cx)
+    # Fit the name to a consistent width, but cap the size so a short name does
+    # not balloon beside a long one across the variants.
+    size = min(fit(ts_semi, name.upper(), width * 0.66, tracking=0.12), 13.5)
+    out += centred(ts_semi, name.upper(), size, y_rule + 15.0, NAVY, tracking=0.12, cx=cx)
     out += centred(ts_med, role, 8.5, y_rule + 27.0, MUTED, tracking=0.06, cx=cx)
     return out
 
 
 # ----------------------------------------------------------- certificate ----
 
-def certificate():
+def certificate(left_name, right_name):
     body = [f'<rect x="0" y="0" width="{W}" height="{H}" fill="{SAND}"/>',
             backdrop(), guilloche(), border()]
 
-    # The full lockup, not just the heart: the mark on its own reads as a blue
-    # heart to anyone who does not already know it, and a certificate is
-    # exactly the wrong place to be coy about whose it is.
-    mk, mh, mw = brand_art("mark-navy.svg", MID, 46.0, height=42.0)
+    # The swimmer crest, as on the citizen card: the mark on its own used to
+    # read as a blue heart to anyone who did not already know it, so the card
+    # moved to the swimmer and the certificate follows, with the full wordmark
+    # beneath so there is no doubt whose it is.
+    mk, mh, mw = brand_art("logo-swimmer.svg", MID, 38.0, height=50.0)
     body.append(mk)
     wm, wh, ww = brand_art("wordmark-navy.svg", MID, 96.0, width=186.0)
     body.append(wm)
@@ -251,8 +272,8 @@ def certificate():
 
     body.append(seal(MID, 514.0, 42.0))
 
-    body.append(signature(MID - 252, SIGNATORIES[0], 526.0))
-    body.append(signature(MID + 252, SIGNATORIES[1], 526.0))
+    body.append(signature(MID - 252, left_name, 526.0))
+    body.append(signature(MID + 252, right_name, 526.0))
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="11in" height="8.5in" viewBox="0 0 {W:g} {H:g}">{"".join(body)}</svg>')
@@ -260,39 +281,65 @@ def certificate():
 
 def main():
     os.makedirs(os.path.dirname(PREVIEW), exist_ok=True)
-    svg = certificate()
-    io.open(OUT, "w", encoding="utf-8", newline="\n").write(svg)
-    print(f"   {os.path.relpath(OUT, ROOT)}  ({len(svg)/1024:.0f} KB)")
 
-    b64 = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+    variants = []   # (title, filename, svg)
+    for a, b in PAIRS:
+        svg = certificate(FOUNDERS[a], FOUNDERS[b])
+        fn = f"certificate-{a}-{b}.svg"
+        io.open(os.path.join(BRAND, fn), "w", encoding="utf-8", newline="\n").write(svg)
+        print(f"   assets/brand/{fn}  ({len(svg)/1024:.0f} KB)")
+        variants.append((f"{FOUNDERS[a]} &amp; {FOUNDERS[b]}", fn, svg))
+
+    # Keep certificate-citizen.svg as the canonical single file (the primary
+    # pairing), since the print sheet links to it by that name.
+    pa, pb = PRIMARY
+    io.open(OUT, "w", encoding="utf-8", newline="\n").write(
+        certificate(FOUNDERS[pa], FOUNDERS[pb]))
+    print(f"   {os.path.relpath(OUT, ROOT)}  (primary: {FOUNDERS[pa]} & {FOUNDERS[pb]})")
+
+    blocks = []
+    for title, fn, svg in variants:
+        b64 = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+        blocks.append(
+            f'  <figure class="cert">\n'
+            f'    <figcaption><span>{title}</span>'
+            f'<a class="dl" href="../assets/brand/{fn}" download>Download SVG</a></figcaption>\n'
+            f'    <img src="data:image/svg+xml;base64,{b64}" alt="Certificate signed by {title}">\n'
+            f'  </figure>')
+
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Citizen certificate &mdash; draft</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<title>Citizen certificates &mdash; draft</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   body {{ margin:0; padding:30px 16px 60px; background:#e8ecf2;
          font-family:Inter,system-ui,sans-serif; color:#101B2D; }}
   .wrap {{ max-width:1180px; margin:0 auto; }}
   h1 {{ font-size:20px; margin:0 0 4px; }}
-  p.sub {{ margin:0 0 22px; color:#5A6A80; font-size:13.5px; }}
+  p.sub {{ margin:0 0 26px; color:#5A6A80; font-size:13.5px; }}
+  .cert {{ margin:0 0 34px; }}
+  figcaption {{ display:flex; align-items:center; gap:14px; margin:0 0 10px;
+                font-size:14px; font-weight:700; color:#082A65; }}
+  .dl {{ font-size:12.5px; font-weight:600; text-decoration:none; color:#082A65;
+         border:1px solid #A9C9EC; background:#fff; padding:5px 12px; border-radius:8px; }}
+  .dl:hover {{ background:#f2f7fd; }}
   img {{ width:100%; height:auto; display:block; background:#fff;
          box-shadow:0 18px 50px -24px rgba(8,42,101,.5); border-radius:3px; }}
-  .note {{ margin-top:20px; background:#fff8e1; border-left:4px solid #e9b949;
+  .note {{ margin-top:8px; background:#fff8e1; border-left:4px solid #e9b949;
            padding:12px 16px; border-radius:0 8px 8px 0; font-size:13px; line-height:1.55; }}
 </style></head>
 <body><div class="wrap">
-  <h1>Citizen of LoveQuay &mdash; certificate</h1>
-  <p class="sub">US Letter landscape, 11 &times; 8.5&Prime;. No bleed &mdash; it prints on any printer.</p>
-  <img src="data:image/svg+xml;base64,{b64}" alt="">
-  <p class="note">The signature rules are left blank to be signed by hand. The backdrop is
-    <code>assets/brand/certificate-backdrop.jpg</code> &mdash; replace that file to change the
-    picture.</p>
+  <h1>Citizen of LoveQuay &mdash; certificates</h1>
+  <p class="sub">US Letter landscape, 11 &times; 8.5&Prime;. Four founding citizens; one certificate per pairing. The signature rules are left blank to be signed by hand.</p>
+{chr(10).join(blocks)}
+  <p class="note">Each certificate is a print-ready SVG (vector, no font dependency). The backdrop is
+    <code>assets/brand/certificate-backdrop.jpg</code> &mdash; replace that file to change the picture.</p>
 </div></body></html>
 """
     io.open(PREVIEW, "w", encoding="utf-8", newline="\n").write(html)
-    print(f"   {os.path.relpath(PREVIEW, ROOT)}")
+    print(f"   {os.path.relpath(PREVIEW, ROOT)}  ({len(variants)} variants)")
 
     if WARNINGS:
         print()
