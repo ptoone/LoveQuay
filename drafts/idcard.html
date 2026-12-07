@@ -7,7 +7,7 @@
 <title>Citizen card &mdash; draft</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #082A65; --navy-deep: #051B44; --basin: #0056B8;
@@ -25,10 +25,22 @@
     color: var(--ink);
   }
   .wrap { max-width: 1520px; margin: 0 auto; }
-  .page-head { text-align: center; margin-bottom: 40px; }
+  .page-head { text-align: center; margin-bottom: 22px; }
   .page-head h1 { font-family: Poppins, sans-serif; font-weight: 700; font-size: 26px;
                    margin: 0 0 6px; color: var(--navy); letter-spacing: -.01em; }
   .page-head p { margin: 0; color: #5A6A80; font-size: 14px; }
+
+  .downloads { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+               margin: 0 0 40px; }
+  .dl { display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+        font: 600 13.5px/1 Inter, sans-serif; letter-spacing: .01em;
+        padding: 10px 17px; border-radius: 10px; border: 1px solid var(--edge);
+        background: #fff; color: var(--navy); box-shadow: 0 1px 2px rgba(8,42,101,.08);
+        transition: transform .08s ease, box-shadow .12s ease, background .12s ease; }
+  .dl:hover { transform: translateY(-1px); box-shadow: 0 5px 12px -5px rgba(8,42,101,.4); }
+  .dl--pdf { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .dl--pdf:hover { background: var(--navy-deep); }
+  .dl svg { width: 15px; height: 15px; display: block; }
   .deck { display: flex; gap: 44px; justify-content: center; flex-wrap: wrap; }
   .slot-cap { text-align: center; margin-top: 14px; font-size: 12px; letter-spacing: .14em;
                text-transform: uppercase; color: #7A8699; font-weight: 600; }
@@ -39,7 +51,7 @@
     border-radius: var(--r); overflow: hidden; color: var(--navy);
     box-shadow: 0 2px 2px rgba(8,42,101,.10), 0 24px 48px -18px rgba(8,42,101,.40),
                 0 0 0 1px rgba(8,42,101,.14);
-    font-size: 16px;
+    font-size: 20.77px;
     background: linear-gradient(118deg, #F3F9FF 0%, var(--sky) 26%,
                 var(--sky-mid) 58%, var(--sky-deep) 84%, #E4F0FD 100%);
   }
@@ -64,8 +76,8 @@
             mask-image: linear-gradient(255deg, transparent 20%, rgba(0,0,0,.6) 60%, #000 100%); }
 
   /* LOVEQUAY, traced from the sign's own lettering, ghosted across the foot. */
-  .signmark { position: absolute; left: -9%; right: -9%; bottom: 11%;
-               opacity: .045; pointer-events: none; }
+  .signmark { position: absolute; left: 3%; right: 3%; bottom: 11%;
+               opacity: .13; pointer-events: none; }
   .signmark .wm { width: 100%; height: auto; display: block; }
   .signmark--back { bottom: 20%; opacity: .04; }
 
@@ -77,25 +89,27 @@
 
   /* header */
   .hdr { position: relative; display: flex; align-items: center; gap: 11px;
-          padding: 13px 20px 9px; }
+          padding: 7px 20px 5px; }
   .hdr::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0;
                  height: 2px; background: linear-gradient(90deg,
                  var(--sign) 0 58px, rgba(8,42,101,.42) 58px, rgba(8,42,101,.06)); }
-  .hdr-mark { width: 25px; flex: none; }
+  .hdr-mark { width: 72px; flex: none; }
   .hdr-mark .mk { width: 100%; height: auto; display: block; }
   .hdr-txt { flex: 1; min-width: 0; }
-  .state { font-family: Poppins, sans-serif; font-weight: 700; font-size: 15.5px;
-            letter-spacing: .055em; text-transform: uppercase; line-height: 1.1;
-            color: var(--navy); }
-  .doc { font-size: 9.5px; letter-spacing: .20em; text-transform: uppercase;
+  .state { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 33px;
+            letter-spacing: .02em; text-transform: uppercase; line-height: 1.02;
+            color: var(--navy); white-space: nowrap; }
+  .hdr-lockup { height: 42px; width: auto; max-width: 100%; display: block;
+                 object-fit: contain; object-position: left center; }
+  .doc { font-size: 12.33px; letter-spacing: .20em; text-transform: uppercase;
           color: var(--label); margin-top: 3px; font-weight: 600; }
   .hdr-tab { flex: none; font-family: Poppins, sans-serif; font-weight: 700;
-              font-size: 11px; letter-spacing: .13em; text-transform: uppercase;
+              font-size: 14.28px; letter-spacing: .13em; text-transform: uppercase;
               color: #fff; background: var(--sign); padding: 5px 10px;
               border-radius: 3px; box-shadow: 0 2px 7px rgba(254,1,15,.35); }
 
   /* body */
-  .body { position: relative; display: flex; gap: 16px; padding: 14px 20px 0; }
+  .body { position: relative; display: flex; gap: 16px; padding: 4px 20px 0; }
 
   .col-l { flex: none; width: 132px; display: flex; flex-direction: column; gap: 10px; }
   .portrait {
@@ -106,7 +120,7 @@
   }
   .portrait-ghost { position: absolute; width: 84px; opacity: .16; }
   .portrait-ghost .mk { width: 100%; height: auto; display: block; }
-  .portrait-cap { position: relative; font-size: 9px; letter-spacing: .22em;
+  .portrait-cap { position: relative; font-size: 11.68px; letter-spacing: .22em;
                    color: var(--label); font-weight: 700; }
 
   /* The OVD patch. On a printed card this is a foil; here it is the same
@@ -129,24 +143,24 @@
   .holo-mark .mk { width: 100%; height: auto; display: block; }
 
   .fields { flex: 1; min-width: 0; margin: 0; height: 268px;
-             display: grid; grid-template-columns: repeat(3, 1fr);
-             gap: 12px 14px; align-content: start; }
+             display: grid; grid-template-columns: repeat(2, 1fr);
+             gap: 16px 14px; align-content: start; }
   .f--wide { grid-column: 1 / -1; }
-  .f dt { font-size: 7.5px; letter-spacing: .17em; text-transform: uppercase;
-           color: var(--label); font-weight: 700; margin-bottom: 2px; }
-  .f dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.15;
+  .f dt { font-size: 14px; letter-spacing: .12em; text-transform: uppercase;
+           color: var(--label); font-weight: 700; margin-bottom: 3px; }
+  .f dd { margin: 0; font-size: 22.4px; font-weight: 600; line-height: 1.15;
            color: var(--navy);
            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .f--wide dd { font-size: 22px; letter-spacing: .005em; }
-  .f dd.mono { font-size: 14px; font-weight: 500; letter-spacing: .02em; }
+  .f--wide dd { font-size: 33px; letter-spacing: .005em; }
+  .f dd.mono { font-size: 20.9px; font-weight: 500; letter-spacing: .02em; }
   .num { color: #0056B8 !important; font-weight: 700 !important;
-          font-size: 23px !important; letter-spacing: .055em !important; }
+          font-size: 34.3px !important; letter-spacing: .05em !important; }
 
   .col-r { flex: none; width: 112px; }
   .qr { width: 112px; height: 112px; background: #fff; padding: 6px;
          border-radius: 3px; border: 1px solid var(--edge); }
   .qr svg { width: 100%; height: 100%; display: block; }
-  .qr-cap { margin: 5px 0 12px; text-align: center; font-size: 7.5px;
+  .qr-cap { margin: 5px 0 12px; text-align: center; font-size: 9.74px;
              letter-spacing: .16em; text-transform: uppercase;
              color: var(--label); font-weight: 700; }
   /* The ghost portrait. Every modern licence carries a second, fainter copy of
@@ -162,52 +176,56 @@
     position: absolute; left: 0; right: 0; bottom: 0;
     background: rgba(255,255,255,.90); color: #0b1a33;
     border-top: 1px solid rgba(8,42,101,.22);
-    padding: 8px 20px 7px; font-size: 12px; font-weight: 500;
-    letter-spacing: .085em; line-height: 1.34;
+    padding: 6px 20px 6px; font-weight: 500;
+    display: flex; align-items: center; justify-content: flex-end; gap: 14px;
   }
+  .mrz-lines { font-size: 15.58px; letter-spacing: .085em; line-height: 1.16; }
+  .mrz-doc { font-family: Inter, sans-serif; font-weight: 700; text-align: right;
+             font-size: 11px; letter-spacing: .13em; text-transform: uppercase;
+             line-height: 1.3; color: var(--navy); white-space: nowrap; }
 
   /* --------------------------------------------------------------- back --- */
-  .card--back { background: linear-gradient(168deg, #FBFDFF 0%, #EDF5FE 48%, #E0EDFB 100%); }
+  .card--back { background: linear-gradient(168deg, #FBFDFF 0%, #EDF5FE 48%, #E0EDFB 100%);
+                display: flex; flex-direction: column; padding: 52px 22px 10px;
+                justify-content: flex-start; }
 
-  .microband { position: absolute; left: 0; right: 0; top: 22px; height: 34px;
-                background: linear-gradient(180deg, var(--navy), var(--navy-deep));
-                overflow: hidden; display: flex; align-items: center; }
-  .microband span { white-space: nowrap; font-size: 4.6px; letter-spacing: .34em;
-                     font-weight: 600; color: rgba(255,255,255,.55);
-                     padding-left: 6px; }
+  .back-word { position: absolute; left: 22px; top: 20px; width: 250px;
+                height: auto; display: block; }
 
-  .back-body { position: relative; padding: 70px 20px 0; }
-  .back-body h3 { font-family: Poppins, sans-serif; font-size: 15px; font-weight: 700;
-                   margin: 0 0 6px; color: var(--navy); }
-  .back-body > p { margin: 0 0 12px; font-size: 11px; line-height: 1.5; color: #3C4A5F;
-                    max-width: 92%; }
-  .article { border-left: 2.5px solid var(--sign); padding: 2px 0 2px 10px;
-              max-width: 92%; }
-  .article-no { display: block; font-size: 8px; letter-spacing: .18em; text-transform: uppercase;
-                 font-weight: 700; color: var(--sign); margin-bottom: 3px; }
-  .article p { margin: 0; font-size: 10.5px; line-height: 1.48; color: #3C4A5F;
+  .back-body { position: relative; padding: 0; }
+  .back-body h3 { font-family: Poppins, sans-serif; font-size: 22px; font-weight: 700;
+                   margin: 0 0 7px; color: var(--navy); }
+  .back-body > p { margin: 0 0 10px; font-size: 15.4px; line-height: 1.4; color: #3C4A5F;
+                    max-width: 96%; }
+  .article { border-left: 3px solid var(--sign); padding: 3px 0 3px 12px;
+              max-width: 96%; }
+  .article-no { display: block; font-size: 11.4px; letter-spacing: .18em; text-transform: uppercase;
+                 font-weight: 700; color: var(--sign); margin-bottom: 4px; }
+  .article p { margin: 0; font-size: 14.8px; line-height: 1.34; color: #3C4A5F;
                 font-style: italic; }
 
-  .notes { position: relative; display: flex; gap: 20px; margin: 14px 20px 0;
-            padding-top: 10px; border-top: 1px solid rgba(8,42,101,.14); }
+  .notes { position: relative; display: flex; gap: 20px;
+            padding-top: 11px; border-top: 1px solid rgba(8,42,101,.14); }
   .note { flex: 1; min-width: 0; }
-  .note-h { display: block; font-size: 7.5px; letter-spacing: .17em; font-weight: 700;
-             text-transform: uppercase; color: var(--navy); margin-bottom: 2px; }
-  .note p { margin: 0; font-size: 9px; line-height: 1.45; color: #5A6A80; }
+  .note-h { display: block; font-size: 11px; letter-spacing: .17em; font-weight: 700;
+             text-transform: uppercase; color: var(--navy); margin-bottom: 3px; }
+  .note p { margin: 0; font-size: 13.4px; line-height: 1.48; color: #5A6A80; }
 
-  .sig { position: absolute; left: 20px; right: 20px; bottom: 36px; }
-  .sig-line { height: 34px; border-radius: 3px; background: repeating-linear-gradient(
+  .sig { display: flex; align-items: flex-end; gap: 24px; margin-top: 6px; }
+  .sig-main { flex: 1 1 auto; min-width: 0; max-width: 340px; }
+  .sig-line { height: 37px; border-radius: 3px; background: repeating-linear-gradient(
                  -55deg, rgba(8,42,101,.05) 0 7px, rgba(8,42,101,.10) 7px 14px);
                border: 1px solid rgba(8,42,101,.18);
                display: flex; align-items: center; justify-content: flex-end;
                padding-right: 9px; }
-  .sig-line span { font-size: 10px; color: rgba(8,42,101,.52); letter-spacing: .05em; }
-  .sig-cap { font-size: 7.5px; letter-spacing: .17em; text-transform: uppercase;
-              color: #7A8699; margin-top: 4px; font-weight: 700; }
+  .sig-line span { font-size: 13.5px; color: rgba(8,42,101,.52); letter-spacing: .05em; }
+  .sig-cap { font-size: 10.4px; letter-spacing: .17em; text-transform: uppercase;
+              color: #7A8699; margin-top: 5px; font-weight: 700; }
+  .back-sign { flex: none; width: 208px; opacity: .97; display: block; margin-left: auto; }
 
-  .back-foot { position: absolute; left: 20px; right: 20px; bottom: 10px;
-                display: flex; justify-content: space-between; gap: 10px;
-                font-size: 7px; letter-spacing: .05em; color: #76829A;
+  .back-foot { display: flex; justify-content: space-between; gap: 8px;
+                margin-top: auto; padding-top: 8px;
+                font-size: 9px; letter-spacing: .05em; color: #76829A;
                 text-transform: uppercase; font-weight: 700; white-space: nowrap; }
 
   @media (max-width: 860px) {
@@ -225,6 +243,20 @@
     <h1>Citizen card &mdash; draft</h1>
     <p>ID-1, 85.6 &times; 54 mm, shown at actual size on a 96&nbsp;dpi screen. Not final.</p>
   </div>
+  <div class="downloads">
+    <a class="dl dl--pdf" href="idcard.pdf" download="lovequay-citizen-card.pdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+      Download PDF <span style="opacity:.7">(front &amp; back)</span>
+    </a>
+    <a class="dl" href="idcard-front.png" download="lovequay-citizen-card-front.png">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+      Front PNG
+    </a>
+    <a class="dl" href="idcard-back.png" download="lovequay-citizen-card-back.png">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+      Back PNG
+    </a>
+  </div>
   <div class="deck">
     <div class="slot">
 <div class="card card--front">
@@ -234,10 +266,9 @@
   <div class="sheen" aria-hidden="true"></div>
 
   <header class="hdr">
-    <div class="hdr-mark"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="-20.0 -88.6 729.3 1183.6" role="img" aria-label="The LoveQuay mark in navy"><defs><mask id="lqm1-marknavysvg" maskUnits="userSpaceOnUse" x="-675.8" y="-1000.0" width="2027.4" height="3000.0"><rect x="-675.8" y="-1000.0" width="2027.4" height="3000.0" fill="#fff"/><g fill="#000"><g transform="translate(125.70,78.00) scale(1.08402,0.69937)"><path fill-rule="evenodd" d="M131.8,0.0C133.5,-0.6 143.8,0.1 149.5,0.9C155.1,1.7 160.8,2.9 166.2,4.6C173.3,7.0 183.1,11.2 189.4,14.9C194.0,17.5 198.7,21.0 202.4,24.1C205.4,26.7 208.4,29.4 210.8,32.5C213.3,35.7 217.3,43.6 217.3,43.6C217.3,43.6 221.2,36.6 223.8,33.4C226.8,29.7 231.3,25.3 234.9,22.3C237.8,19.9 240.9,17.7 244.2,15.8C249.3,12.8 257.4,8.8 263.7,6.5C269.1,4.5 274.8,2.9 280.4,1.9C285.9,0.8 291.5,0.1 297.1,0.0C303.9,-0.1 312.5,0.5 319.4,1.9C325.8,3.1 332.0,4.9 338.0,7.4C344.7,10.2 353.2,15.2 358.4,18.6C361.4,20.5 364.1,22.7 366.8,25.1C371.7,29.5 379.1,37.0 384.4,43.6C389.8,50.4 395.2,59.0 399.3,65.9C402.4,71.3 405.2,76.9 407.6,82.6C411.3,91.2 415.7,103.5 418.8,113.3C421.3,121.5 423.4,129.9 425.3,138.3C427.7,149.6 430.2,164.7 431.8,176.4C433.0,185.7 434.0,195.0 434.5,204.3C435.6,223.8 436.4,256.9 435.5,283.2C434.4,311.3 431.7,340.9 428.0,369.5C424.2,400.4 418.6,432.9 412.3,464.3C405.5,497.5 397.0,532.4 388.1,565.5C379.5,597.6 369.8,629.5 359.3,661.1C348.4,694.2 335.9,728.6 323.1,761.4C310.6,793.3 297.3,824.8 283.2,856.1C266.2,893.8 235.5,952.8 225.6,975.9C222.9,982.2 219.0,991.3 218.2,995.4C217.9,996.9 218.2,1000.0 218.2,1000.0C218.2,1000.0 211.8,981.3 208.0,972.1C197.5,947.3 169.4,894.1 154.1,860.7C143.1,836.5 132.6,812.0 122.6,787.4C112.0,761.4 101.2,733.2 91.9,707.5C83.7,684.8 75.9,661.9 68.7,638.8C60.0,610.9 50.3,577.8 42.7,548.7C35.9,522.6 29.6,496.2 24.1,469.8C18.8,443.7 13.9,415.7 10.2,390.9C7.2,370.2 4.5,347.1 2.8,328.7C1.5,315.4 0.4,302.1 0.0,288.8C-0.7,265.4 -0.5,224.8 0.9,201.5C1.8,188.1 3.8,173.1 5.6,161.6C6.8,153.5 8.3,145.4 10.2,137.4C13.3,125.0 19.1,105.3 23.2,93.8C25.6,87.1 28.4,80.6 31.6,74.3C34.8,67.7 38.8,60.7 42.7,54.8C46.1,49.6 49.8,44.6 53.9,39.9C58.5,34.6 64.1,28.8 69.6,24.1C75.1,19.6 81.6,15.2 87.3,12.1C92.0,9.4 97.0,7.3 102.1,5.6C108.0,3.6 116.4,1.5 121.6,0.9C124.7,0.6 129.8,1.4 130.9,0.9C131.3,0.8 131.4,0.2 131.8,0.0Z"/></g></g><g fill="none" stroke="#fff" stroke-width="37.2" stroke-linecap="round"><path d="M348.0,-50.0 V420.0"/><path d="M510.2,-50.0 V420.0"/><path d="M348.0,91.0 H510.2"/><path d="M348.0,232.0 H510.2"/><path d="M348.0,373.0 H510.2"/></g></mask></defs><g mask="url(#lqm1-marknavysvg)"><g transform="translate(0.00,0.00) scale(1.54861,0.99910)"><path fill="#082A65" fill-rule="evenodd" d="M131.8,0.0C133.5,-0.6 143.8,0.1 149.5,0.9C155.1,1.7 160.8,2.9 166.2,4.6C173.3,7.0 183.1,11.2 189.4,14.9C194.0,17.5 198.7,21.0 202.4,24.1C205.4,26.7 208.4,29.4 210.8,32.5C213.3,35.7 217.3,43.6 217.3,43.6C217.3,43.6 221.2,36.6 223.8,33.4C226.8,29.7 231.3,25.3 234.9,22.3C237.8,19.9 240.9,17.7 244.2,15.8C249.3,12.8 257.4,8.8 263.7,6.5C269.1,4.5 274.8,2.9 280.4,1.9C285.9,0.8 291.5,0.1 297.1,0.0C303.9,-0.1 312.5,0.5 319.4,1.9C325.8,3.1 332.0,4.9 338.0,7.4C344.7,10.2 353.2,15.2 358.4,18.6C361.4,20.5 364.1,22.7 366.8,25.1C371.7,29.5 379.1,37.0 384.4,43.6C389.8,50.4 395.2,59.0 399.3,65.9C402.4,71.3 405.2,76.9 407.6,82.6C411.3,91.2 415.7,103.5 418.8,113.3C421.3,121.5 423.4,129.9 425.3,138.3C427.7,149.6 430.2,164.7 431.8,176.4C433.0,185.7 434.0,195.0 434.5,204.3C435.6,223.8 436.4,256.9 435.5,283.2C434.4,311.3 431.7,340.9 428.0,369.5C424.2,400.4 418.6,432.9 412.3,464.3C405.5,497.5 397.0,532.4 388.1,565.5C379.5,597.6 369.8,629.5 359.3,661.1C348.4,694.2 335.9,728.6 323.1,761.4C310.6,793.3 297.3,824.8 283.2,856.1C266.2,893.8 235.5,952.8 225.6,975.9C222.9,982.2 219.0,991.3 218.2,995.4C217.9,996.9 218.2,1000.0 218.2,1000.0C218.2,1000.0 211.8,981.3 208.0,972.1C197.5,947.3 169.4,894.1 154.1,860.7C143.1,836.5 132.6,812.0 122.6,787.4C112.0,761.4 101.2,733.2 91.9,707.5C83.7,684.8 75.9,661.9 68.7,638.8C60.0,610.9 50.3,577.8 42.7,548.7C35.9,522.6 29.6,496.2 24.1,469.8C18.8,443.7 13.9,415.7 10.2,390.9C7.2,370.2 4.5,347.1 2.8,328.7C1.5,315.4 0.4,302.1 0.0,288.8C-0.7,265.4 -0.5,224.8 0.9,201.5C1.8,188.1 3.8,173.1 5.6,161.6C6.8,153.5 8.3,145.4 10.2,137.4C13.3,125.0 19.1,105.3 23.2,93.8C25.6,87.1 28.4,80.6 31.6,74.3C34.8,67.7 38.8,60.7 42.7,54.8C46.1,49.6 49.8,44.6 53.9,39.9C58.5,34.6 64.1,28.8 69.6,24.1C75.1,19.6 81.6,15.2 87.3,12.1C92.0,9.4 97.0,7.3 102.1,5.6C108.0,3.6 116.4,1.5 121.6,0.9C124.7,0.6 129.8,1.4 130.9,0.9C131.3,0.8 131.4,0.2 131.8,0.0Z"/></g></g></svg></div>
+    <div class="hdr-mark"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1145.0358 1138.9783" role="img" aria-label="The LoveQuay swimmer mark"><path d="M 443.02082,42.555111 A 535,535 0 1 0 1102.0208,672.55511" fill="none" stroke="#00a000" stroke-width="88"/><path d="m 350.32565,301.75925 262.09822,-11.07659 q 39.15322,-2.05927 60.2192,33.56628 l 139.91565,230.48032 c -94.81309,-11.52272 -147.65647,42.17793 -203.48264,59.76627 -27.94012,7.78954 -53.27202,0.42862 -76.70284,-11.00486 L 649.48946,509.85661 579.66887,381.04053 352.92173,398.20297 a 48.239332,48.239332 0 0 1 -2.59608,-96.44372 z" fill="#ff0000" style="stroke-width:1.00499"/><path style="fill:#0000ff;stroke-width:0.919673" d="m 361.81184,572.66449 c -53.97411,0 -93.72575,23.75461 -126.02735,39.06835 -32.30162,15.31373 -53.20927,23.66022 -85.72851,13.76563 l -21.09375,-6.41797 a 454.03891,454.03891 0 0 0 13.90429,66.00781 c 48.92145,10.04526 91.50113,-5.69003 124.13672,-21.16211 35.77523,-16.96051 63.54833,-32.13281 94.8086,-32.13281 32.84163,0 57.17187,12.58899 88.89453,29.36133 31.72266,16.77234 70.81581,37.65039 123.63672,37.65039 52.82092,0 91.25573,-21.11868 121.87304,-37.89258 30.6173,-16.77391 53.3908,-29.11914 86.23242,-29.11914 31.5478,0 60.63343,15.09156 98.60743,31.80078 35.34908,15.55422 80.61574,30.92133 134.17772,20.96485 a 454.03891,454.03891 0 0 0 13.6211,-64.50782 l -19.7051,4.98438 c -38.55728,9.75181 -64.4102,0.62307 -98.66404,-14.44922 -34.25385,-15.07229 -74.35051,-37.92188 -128.03711,-37.92187 -52.39277,0 -90.49987,21.16039 -121.04101,37.89257 -30.54113,16.73218 -53.54403,29.1211 -87.06445,29.1211 -33.52042,0 -58.07494,-12.62953 -89.72461,-29.36328 -31.64967,-16.73375 -70.41386,-37.6504 -122.80664,-37.65039 z m 0,111.35937 c -49.41926,0 -86.409,21.51557 -115.48438,36.06836 -29.07538,14.55279 -46.59136,21.84571 -67.86328,16.34766 l -19.41211,-5.01563 a 454.03891,454.03891 0 0 0 33.55273,65.79492 c 33.4965,-0.32779 62.67369,-13.77576 86.26954,-25.58594 30.97612,-15.50414 55.9779,-28.48046 82.9375,-28.48046 27.76174,0 53.45468,12.2171 86.55859,28.38281 33.1039,16.16572 73.5775,35.67187 125.97266,35.67187 52.39517,0 90.68968,-20.07567 121.30664,-36.10937 30.61695,-16.0337 53.52592,-27.94531 86.79882,-27.94531 32.5541,0 60.16658,13.49498 93.21485,28.90039 25.11623,11.70791 55.20538,24.78494 89.67582,25.17383 a 454.03891,454.03891 0 0 0 33.2168,-64.98243 l -16.7403,4.06446 c -24.13823,5.86077 -43.91274,-1.98716 -75.34373,-16.63868 -31.431,-14.65152 -71.34315,-35.64648 -124.02344,-35.64648 -51.9615,0 -89.93311,20.11519 -120.47461,36.10937 -30.54147,15.9942 -53.68468,27.94532 -87.63085,27.94532 -33.94617,0 -61.54894,-12.52065 -94.03125,-28.38282 -32.48229,-15.86216 -69.88286,-35.67187 -118.5,-35.67187 z"/><circle cx="888.79138" cy="485.94421" r="105.52354" fill="#ff0000" style="stroke-width:1.00499" transform="rotate(-1.5419195)"/></svg></div>
     <div class="hdr-txt">
-      <div class="state">The Republic of LoveQuay</div>
-      <div class="doc">Citizen Card &middot; Carte de citoyen</div>
+      <div class="state">Republic of LoveQuay</div>
     </div>
     <div class="hdr-tab">Citizen</div>
   </header>
@@ -245,33 +276,34 @@
   <div class="body">
     <div class="col-l">
       <div class="portrait">
-        <div class="portrait-ghost"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="-20.0 -88.6 729.3 1183.6" role="img" aria-label="The LoveQuay mark in navy"><defs><mask id="lqm1-marknavysvg" maskUnits="userSpaceOnUse" x="-675.8" y="-1000.0" width="2027.4" height="3000.0"><rect x="-675.8" y="-1000.0" width="2027.4" height="3000.0" fill="#fff"/><g fill="#000"><g transform="translate(125.70,78.00) scale(1.08402,0.69937)"><path fill-rule="evenodd" d="M131.8,0.0C133.5,-0.6 143.8,0.1 149.5,0.9C155.1,1.7 160.8,2.9 166.2,4.6C173.3,7.0 183.1,11.2 189.4,14.9C194.0,17.5 198.7,21.0 202.4,24.1C205.4,26.7 208.4,29.4 210.8,32.5C213.3,35.7 217.3,43.6 217.3,43.6C217.3,43.6 221.2,36.6 223.8,33.4C226.8,29.7 231.3,25.3 234.9,22.3C237.8,19.9 240.9,17.7 244.2,15.8C249.3,12.8 257.4,8.8 263.7,6.5C269.1,4.5 274.8,2.9 280.4,1.9C285.9,0.8 291.5,0.1 297.1,0.0C303.9,-0.1 312.5,0.5 319.4,1.9C325.8,3.1 332.0,4.9 338.0,7.4C344.7,10.2 353.2,15.2 358.4,18.6C361.4,20.5 364.1,22.7 366.8,25.1C371.7,29.5 379.1,37.0 384.4,43.6C389.8,50.4 395.2,59.0 399.3,65.9C402.4,71.3 405.2,76.9 407.6,82.6C411.3,91.2 415.7,103.5 418.8,113.3C421.3,121.5 423.4,129.9 425.3,138.3C427.7,149.6 430.2,164.7 431.8,176.4C433.0,185.7 434.0,195.0 434.5,204.3C435.6,223.8 436.4,256.9 435.5,283.2C434.4,311.3 431.7,340.9 428.0,369.5C424.2,400.4 418.6,432.9 412.3,464.3C405.5,497.5 397.0,532.4 388.1,565.5C379.5,597.6 369.8,629.5 359.3,661.1C348.4,694.2 335.9,728.6 323.1,761.4C310.6,793.3 297.3,824.8 283.2,856.1C266.2,893.8 235.5,952.8 225.6,975.9C222.9,982.2 219.0,991.3 218.2,995.4C217.9,996.9 218.2,1000.0 218.2,1000.0C218.2,1000.0 211.8,981.3 208.0,972.1C197.5,947.3 169.4,894.1 154.1,860.7C143.1,836.5 132.6,812.0 122.6,787.4C112.0,761.4 101.2,733.2 91.9,707.5C83.7,684.8 75.9,661.9 68.7,638.8C60.0,610.9 50.3,577.8 42.7,548.7C35.9,522.6 29.6,496.2 24.1,469.8C18.8,443.7 13.9,415.7 10.2,390.9C7.2,370.2 4.5,347.1 2.8,328.7C1.5,315.4 0.4,302.1 0.0,288.8C-0.7,265.4 -0.5,224.8 0.9,201.5C1.8,188.1 3.8,173.1 5.6,161.6C6.8,153.5 8.3,145.4 10.2,137.4C13.3,125.0 19.1,105.3 23.2,93.8C25.6,87.1 28.4,80.6 31.6,74.3C34.8,67.7 38.8,60.7 42.7,54.8C46.1,49.6 49.8,44.6 53.9,39.9C58.5,34.6 64.1,28.8 69.6,24.1C75.1,19.6 81.6,15.2 87.3,12.1C92.0,9.4 97.0,7.3 102.1,5.6C108.0,3.6 116.4,1.5 121.6,0.9C124.7,0.6 129.8,1.4 130.9,0.9C131.3,0.8 131.4,0.2 131.8,0.0Z"/></g></g><g fill="none" stroke="#fff" stroke-width="37.2" stroke-linecap="round"><path d="M348.0,-50.0 V420.0"/><path d="M510.2,-50.0 V420.0"/><path d="M348.0,91.0 H510.2"/><path d="M348.0,232.0 H510.2"/><path d="M348.0,373.0 H510.2"/></g></mask></defs><g mask="url(#lqm1-marknavysvg)"><g transform="translate(0.00,0.00) scale(1.54861,0.99910)"><path fill="#082A65" fill-rule="evenodd" d="M131.8,0.0C133.5,-0.6 143.8,0.1 149.5,0.9C155.1,1.7 160.8,2.9 166.2,4.6C173.3,7.0 183.1,11.2 189.4,14.9C194.0,17.5 198.7,21.0 202.4,24.1C205.4,26.7 208.4,29.4 210.8,32.5C213.3,35.7 217.3,43.6 217.3,43.6C217.3,43.6 221.2,36.6 223.8,33.4C226.8,29.7 231.3,25.3 234.9,22.3C237.8,19.9 240.9,17.7 244.2,15.8C249.3,12.8 257.4,8.8 263.7,6.5C269.1,4.5 274.8,2.9 280.4,1.9C285.9,0.8 291.5,0.1 297.1,0.0C303.9,-0.1 312.5,0.5 319.4,1.9C325.8,3.1 332.0,4.9 338.0,7.4C344.7,10.2 353.2,15.2 358.4,18.6C361.4,20.5 364.1,22.7 366.8,25.1C371.7,29.5 379.1,37.0 384.4,43.6C389.8,50.4 395.2,59.0 399.3,65.9C402.4,71.3 405.2,76.9 407.6,82.6C411.3,91.2 415.7,103.5 418.8,113.3C421.3,121.5 423.4,129.9 425.3,138.3C427.7,149.6 430.2,164.7 431.8,176.4C433.0,185.7 434.0,195.0 434.5,204.3C435.6,223.8 436.4,256.9 435.5,283.2C434.4,311.3 431.7,340.9 428.0,369.5C424.2,400.4 418.6,432.9 412.3,464.3C405.5,497.5 397.0,532.4 388.1,565.5C379.5,597.6 369.8,629.5 359.3,661.1C348.4,694.2 335.9,728.6 323.1,761.4C310.6,793.3 297.3,824.8 283.2,856.1C266.2,893.8 235.5,952.8 225.6,975.9C222.9,982.2 219.0,991.3 218.2,995.4C217.9,996.9 218.2,1000.0 218.2,1000.0C218.2,1000.0 211.8,981.3 208.0,972.1C197.5,947.3 169.4,894.1 154.1,860.7C143.1,836.5 132.6,812.0 122.6,787.4C112.0,761.4 101.2,733.2 91.9,707.5C83.7,684.8 75.9,661.9 68.7,638.8C60.0,610.9 50.3,577.8 42.7,548.7C35.9,522.6 29.6,496.2 24.1,469.8C18.8,443.7 13.9,415.7 10.2,390.9C7.2,370.2 4.5,347.1 2.8,328.7C1.5,315.4 0.4,302.1 0.0,288.8C-0.7,265.4 -0.5,224.8 0.9,201.5C1.8,188.1 3.8,173.1 5.6,161.6C6.8,153.5 8.3,145.4 10.2,137.4C13.3,125.0 19.1,105.3 23.2,93.8C25.6,87.1 28.4,80.6 31.6,74.3C34.8,67.7 38.8,60.7 42.7,54.8C46.1,49.6 49.8,44.6 53.9,39.9C58.5,34.6 64.1,28.8 69.6,24.1C75.1,19.6 81.6,15.2 87.3,12.1C92.0,9.4 97.0,7.3 102.1,5.6C108.0,3.6 116.4,1.5 121.6,0.9C124.7,0.6 129.8,1.4 130.9,0.9C131.3,0.8 131.4,0.2 131.8,0.0Z"/></g></g></svg></div>
+        <div class="portrait-ghost"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1145.0358 1138.9783" role="img" aria-label="The LoveQuay swimmer mark in navy"><path d="M 443.02082,42.555111 A 535,535 0 1 0 1102.0208,672.55511" fill="none" stroke="#082A65" stroke-width="88"/><path d="m 350.32565,301.75925 262.09822,-11.07659 q 39.15322,-2.05927 60.2192,33.56628 l 139.91565,230.48032 c -94.81309,-11.52272 -147.65647,42.17793 -203.48264,59.76627 -27.94012,7.78954 -53.27202,0.42862 -76.70284,-11.00486 L 649.48946,509.85661 579.66887,381.04053 352.92173,398.20297 a 48.239332,48.239332 0 0 1 -2.59608,-96.44372 z" fill="#082A65" style="stroke-width:1.00499"/><path style="fill:#082A65;stroke-width:0.919673" d="m 361.81184,572.66449 c -53.97411,0 -93.72575,23.75461 -126.02735,39.06835 -32.30162,15.31373 -53.20927,23.66022 -85.72851,13.76563 l -21.09375,-6.41797 a 454.03891,454.03891 0 0 0 13.90429,66.00781 c 48.92145,10.04526 91.50113,-5.69003 124.13672,-21.16211 35.77523,-16.96051 63.54833,-32.13281 94.8086,-32.13281 32.84163,0 57.17187,12.58899 88.89453,29.36133 31.72266,16.77234 70.81581,37.65039 123.63672,37.65039 52.82092,0 91.25573,-21.11868 121.87304,-37.89258 30.6173,-16.77391 53.3908,-29.11914 86.23242,-29.11914 31.5478,0 60.63343,15.09156 98.60743,31.80078 35.34908,15.55422 80.61574,30.92133 134.17772,20.96485 a 454.03891,454.03891 0 0 0 13.6211,-64.50782 l -19.7051,4.98438 c -38.55728,9.75181 -64.4102,0.62307 -98.66404,-14.44922 -34.25385,-15.07229 -74.35051,-37.92188 -128.03711,-37.92187 -52.39277,0 -90.49987,21.16039 -121.04101,37.89257 -30.54113,16.73218 -53.54403,29.1211 -87.06445,29.1211 -33.52042,0 -58.07494,-12.62953 -89.72461,-29.36328 -31.64967,-16.73375 -70.41386,-37.6504 -122.80664,-37.65039 z m 0,111.35937 c -49.41926,0 -86.409,21.51557 -115.48438,36.06836 -29.07538,14.55279 -46.59136,21.84571 -67.86328,16.34766 l -19.41211,-5.01563 a 454.03891,454.03891 0 0 0 33.55273,65.79492 c 33.4965,-0.32779 62.67369,-13.77576 86.26954,-25.58594 30.97612,-15.50414 55.9779,-28.48046 82.9375,-28.48046 27.76174,0 53.45468,12.2171 86.55859,28.38281 33.1039,16.16572 73.5775,35.67187 125.97266,35.67187 52.39517,0 90.68968,-20.07567 121.30664,-36.10937 30.61695,-16.0337 53.52592,-27.94531 86.79882,-27.94531 32.5541,0 60.16658,13.49498 93.21485,28.90039 25.11623,11.70791 55.20538,24.78494 89.67582,25.17383 a 454.03891,454.03891 0 0 0 33.2168,-64.98243 l -16.7403,4.06446 c -24.13823,5.86077 -43.91274,-1.98716 -75.34373,-16.63868 -31.431,-14.65152 -71.34315,-35.64648 -124.02344,-35.64648 -51.9615,0 -89.93311,20.11519 -120.47461,36.10937 -30.54147,15.9942 -53.68468,27.94532 -87.63085,27.94532 -33.94617,0 -61.54894,-12.52065 -94.03125,-28.38282 -32.48229,-15.86216 -69.88286,-35.67187 -118.5,-35.67187 z"/><circle cx="888.79138" cy="485.94421" r="105.52354" fill="#082A65" style="stroke-width:1.00499" transform="rotate(-1.5419195)"/></svg></div>
         <span class="portrait-cap">PHOTO</span>
       </div>
       <div class="holo" aria-hidden="true">
-        <div class="holo-mark"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="-20.0 -88.6 729.3 1183.6" role="img" aria-label="The LoveQuay mark reversed in white"><defs><mask id="lqm2-markwhitesvg" maskUnits="userSpaceOnUse" x="-675.8" y="-1000.0" width="2027.4" height="3000.0"><rect x="-675.8" y="-1000.0" width="2027.4" height="3000.0" fill="#fff"/><g fill="#000"><g transform="translate(125.70,78.00) scale(1.08402,0.69937)"><path fill-rule="evenodd" d="M131.8,0.0C133.5,-0.6 143.8,0.1 149.5,0.9C155.1,1.7 160.8,2.9 166.2,4.6C173.3,7.0 183.1,11.2 189.4,14.9C194.0,17.5 198.7,21.0 202.4,24.1C205.4,26.7 208.4,29.4 210.8,32.5C213.3,35.7 217.3,43.6 217.3,43.6C217.3,43.6 221.2,36.6 223.8,33.4C226.8,29.7 231.3,25.3 234.9,22.3C237.8,19.9 240.9,17.7 244.2,15.8C249.3,12.8 257.4,8.8 263.7,6.5C269.1,4.5 274.8,2.9 280.4,1.9C285.9,0.8 291.5,0.1 297.1,0.0C303.9,-0.1 312.5,0.5 319.4,1.9C325.8,3.1 332.0,4.9 338.0,7.4C344.7,10.2 353.2,15.2 358.4,18.6C361.4,20.5 364.1,22.7 366.8,25.1C371.7,29.5 379.1,37.0 384.4,43.6C389.8,50.4 395.2,59.0 399.3,65.9C402.4,71.3 405.2,76.9 407.6,82.6C411.3,91.2 415.7,103.5 418.8,113.3C421.3,121.5 423.4,129.9 425.3,138.3C427.7,149.6 430.2,164.7 431.8,176.4C433.0,185.7 434.0,195.0 434.5,204.3C435.6,223.8 436.4,256.9 435.5,283.2C434.4,311.3 431.7,340.9 428.0,369.5C424.2,400.4 418.6,432.9 412.3,464.3C405.5,497.5 397.0,532.4 388.1,565.5C379.5,597.6 369.8,629.5 359.3,661.1C348.4,694.2 335.9,728.6 323.1,761.4C310.6,793.3 297.3,824.8 283.2,856.1C266.2,893.8 235.5,952.8 225.6,975.9C222.9,982.2 219.0,991.3 218.2,995.4C217.9,996.9 218.2,1000.0 218.2,1000.0C218.2,1000.0 211.8,981.3 208.0,972.1C197.5,947.3 169.4,894.1 154.1,860.7C143.1,836.5 132.6,812.0 122.6,787.4C112.0,761.4 101.2,733.2 91.9,707.5C83.7,684.8 75.9,661.9 68.7,638.8C60.0,610.9 50.3,577.8 42.7,548.7C35.9,522.6 29.6,496.2 24.1,469.8C18.8,443.7 13.9,415.7 10.2,390.9C7.2,370.2 4.5,347.1 2.8,328.7C1.5,315.4 0.4,302.1 0.0,288.8C-0.7,265.4 -0.5,224.8 0.9,201.5C1.8,188.1 3.8,173.1 5.6,161.6C6.8,153.5 8.3,145.4 10.2,137.4C13.3,125.0 19.1,105.3 23.2,93.8C25.6,87.1 28.4,80.6 31.6,74.3C34.8,67.7 38.8,60.7 42.7,54.8C46.1,49.6 49.8,44.6 53.9,39.9C58.5,34.6 64.1,28.8 69.6,24.1C75.1,19.6 81.6,15.2 87.3,12.1C92.0,9.4 97.0,7.3 102.1,5.6C108.0,3.6 116.4,1.5 121.6,0.9C124.7,0.6 129.8,1.4 130.9,0.9C131.3,0.8 131.4,0.2 131.8,0.0Z"/></g></g><g fill="none" stroke="#fff" stroke-width="37.2" stroke-linecap="round"><path d="M348.0,-50.0 V420.0"/><path d="M510.2,-50.0 V420.0"/><path d="M348.0,91.0 H510.2"/><path d="M348.0,232.0 H510.2"/><path d="M348.0,373.0 H510.2"/></g></mask></defs><g mask="url(#lqm2-markwhitesvg)"><g transform="translate(0.00,0.00) scale(1.54861,0.99910)"><path fill="#FFFFFF" fill-rule="evenodd" d="M131.8,0.0C133.5,-0.6 143.8,0.1 149.5,0.9C155.1,1.7 160.8,2.9 166.2,4.6C173.3,7.0 183.1,11.2 189.4,14.9C194.0,17.5 198.7,21.0 202.4,24.1C205.4,26.7 208.4,29.4 210.8,32.5C213.3,35.7 217.3,43.6 217.3,43.6C217.3,43.6 221.2,36.6 223.8,33.4C226.8,29.7 231.3,25.3 234.9,22.3C237.8,19.9 240.9,17.7 244.2,15.8C249.3,12.8 257.4,8.8 263.7,6.5C269.1,4.5 274.8,2.9 280.4,1.9C285.9,0.8 291.5,0.1 297.1,0.0C303.9,-0.1 312.5,0.5 319.4,1.9C325.8,3.1 332.0,4.9 338.0,7.4C344.7,10.2 353.2,15.2 358.4,18.6C361.4,20.5 364.1,22.7 366.8,25.1C371.7,29.5 379.1,37.0 384.4,43.6C389.8,50.4 395.2,59.0 399.3,65.9C402.4,71.3 405.2,76.9 407.6,82.6C411.3,91.2 415.7,103.5 418.8,113.3C421.3,121.5 423.4,129.9 425.3,138.3C427.7,149.6 430.2,164.7 431.8,176.4C433.0,185.7 434.0,195.0 434.5,204.3C435.6,223.8 436.4,256.9 435.5,283.2C434.4,311.3 431.7,340.9 428.0,369.5C424.2,400.4 418.6,432.9 412.3,464.3C405.5,497.5 397.0,532.4 388.1,565.5C379.5,597.6 369.8,629.5 359.3,661.1C348.4,694.2 335.9,728.6 323.1,761.4C310.6,793.3 297.3,824.8 283.2,856.1C266.2,893.8 235.5,952.8 225.6,975.9C222.9,982.2 219.0,991.3 218.2,995.4C217.9,996.9 218.2,1000.0 218.2,1000.0C218.2,1000.0 211.8,981.3 208.0,972.1C197.5,947.3 169.4,894.1 154.1,860.7C143.1,836.5 132.6,812.0 122.6,787.4C112.0,761.4 101.2,733.2 91.9,707.5C83.7,684.8 75.9,661.9 68.7,638.8C60.0,610.9 50.3,577.8 42.7,548.7C35.9,522.6 29.6,496.2 24.1,469.8C18.8,443.7 13.9,415.7 10.2,390.9C7.2,370.2 4.5,347.1 2.8,328.7C1.5,315.4 0.4,302.1 0.0,288.8C-0.7,265.4 -0.5,224.8 0.9,201.5C1.8,188.1 3.8,173.1 5.6,161.6C6.8,153.5 8.3,145.4 10.2,137.4C13.3,125.0 19.1,105.3 23.2,93.8C25.6,87.1 28.4,80.6 31.6,74.3C34.8,67.7 38.8,60.7 42.7,54.8C46.1,49.6 49.8,44.6 53.9,39.9C58.5,34.6 64.1,28.8 69.6,24.1C75.1,19.6 81.6,15.2 87.3,12.1C92.0,9.4 97.0,7.3 102.1,5.6C108.0,3.6 116.4,1.5 121.6,0.9C124.7,0.6 129.8,1.4 130.9,0.9C131.3,0.8 131.4,0.2 131.8,0.0Z"/></g></g></svg></div>
+        <div class="holo-mark"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1145.0358 1138.9783" role="img" aria-label="The LoveQuay swimmer mark in white"><path d="M 443.02082,42.555111 A 535,535 0 1 0 1102.0208,672.55511" fill="none" stroke="#ffffff" stroke-width="88"/><path d="m 350.32565,301.75925 262.09822,-11.07659 q 39.15322,-2.05927 60.2192,33.56628 l 139.91565,230.48032 c -94.81309,-11.52272 -147.65647,42.17793 -203.48264,59.76627 -27.94012,7.78954 -53.27202,0.42862 -76.70284,-11.00486 L 649.48946,509.85661 579.66887,381.04053 352.92173,398.20297 a 48.239332,48.239332 0 0 1 -2.59608,-96.44372 z" fill="#ffffff" style="stroke-width:1.00499"/><path style="fill:#ffffff;stroke-width:0.919673" d="m 361.81184,572.66449 c -53.97411,0 -93.72575,23.75461 -126.02735,39.06835 -32.30162,15.31373 -53.20927,23.66022 -85.72851,13.76563 l -21.09375,-6.41797 a 454.03891,454.03891 0 0 0 13.90429,66.00781 c 48.92145,10.04526 91.50113,-5.69003 124.13672,-21.16211 35.77523,-16.96051 63.54833,-32.13281 94.8086,-32.13281 32.84163,0 57.17187,12.58899 88.89453,29.36133 31.72266,16.77234 70.81581,37.65039 123.63672,37.65039 52.82092,0 91.25573,-21.11868 121.87304,-37.89258 30.6173,-16.77391 53.3908,-29.11914 86.23242,-29.11914 31.5478,0 60.63343,15.09156 98.60743,31.80078 35.34908,15.55422 80.61574,30.92133 134.17772,20.96485 a 454.03891,454.03891 0 0 0 13.6211,-64.50782 l -19.7051,4.98438 c -38.55728,9.75181 -64.4102,0.62307 -98.66404,-14.44922 -34.25385,-15.07229 -74.35051,-37.92188 -128.03711,-37.92187 -52.39277,0 -90.49987,21.16039 -121.04101,37.89257 -30.54113,16.73218 -53.54403,29.1211 -87.06445,29.1211 -33.52042,0 -58.07494,-12.62953 -89.72461,-29.36328 -31.64967,-16.73375 -70.41386,-37.6504 -122.80664,-37.65039 z m 0,111.35937 c -49.41926,0 -86.409,21.51557 -115.48438,36.06836 -29.07538,14.55279 -46.59136,21.84571 -67.86328,16.34766 l -19.41211,-5.01563 a 454.03891,454.03891 0 0 0 33.55273,65.79492 c 33.4965,-0.32779 62.67369,-13.77576 86.26954,-25.58594 30.97612,-15.50414 55.9779,-28.48046 82.9375,-28.48046 27.76174,0 53.45468,12.2171 86.55859,28.38281 33.1039,16.16572 73.5775,35.67187 125.97266,35.67187 52.39517,0 90.68968,-20.07567 121.30664,-36.10937 30.61695,-16.0337 53.52592,-27.94531 86.79882,-27.94531 32.5541,0 60.16658,13.49498 93.21485,28.90039 25.11623,11.70791 55.20538,24.78494 89.67582,25.17383 a 454.03891,454.03891 0 0 0 33.2168,-64.98243 l -16.7403,4.06446 c -24.13823,5.86077 -43.91274,-1.98716 -75.34373,-16.63868 -31.431,-14.65152 -71.34315,-35.64648 -124.02344,-35.64648 -51.9615,0 -89.93311,20.11519 -120.47461,36.10937 -30.54147,15.9942 -53.68468,27.94532 -87.63085,27.94532 -33.94617,0 -61.54894,-12.52065 -94.03125,-28.38282 -32.48229,-15.86216 -69.88286,-35.67187 -118.5,-35.67187 z"/><circle cx="888.79138" cy="485.94421" r="105.52354" fill="#ffffff" style="stroke-width:1.00499" transform="rotate(-1.5419195)"/></svg></div>
       </div>
     </div>
 
     <dl class="fields">
-      <div class="f f--wide"><dt>Surname / Nom</dt><dd>TOONE</dd></div>
-      <div class="f f--wide"><dt>Given names / Pr&eacute;noms</dt><dd>Perry</dd></div>
-      <div class="f f--wide"><dt>Citizen No. / N&ordm; de citoyen</dt><dd class="mono num">LQ-4KQ7-M2RG</dd></div>
-      <div class="f"><dt>Date of birth</dt><dd class="mono">1979-11-02</dd></div>
-      <div class="f"><dt>Active since</dt><dd class="mono">2026-04-18</dd></div>
-      <div class="f"><dt>Home water</dt><dd>Lake Ontario</dd></div>
+      <div class="f f--wide"><dt>Surname / Nom</dt><dd>&nbsp;</dd></div>
+      <div class="f f--wide"><dt>Given names / Pr&eacute;noms</dt><dd>&nbsp;</dd></div>
+      <div class="f f--wide"><dt>Citizen No. / N&ordm; de citoyen</dt><dd class="mono num">&nbsp;</dd></div>
+      <div class="f"><dt>Date of birth</dt><dd class="mono">&nbsp;</dd></div>
+      <div class="f"><dt>Active since</dt><dd class="mono">&nbsp;</dd></div>
     </dl>
 
     <div class="col-r">
       <div class="qr"><svg width="112" height="112" viewBox="0 0 33 33" shape-rendering="crispEdges" class="segno"><path class="qrline" stroke="#082a65" d="M0 0.5h7m2 0h3m2 0h1m1 0h1m2 0h2m1 0h2m2 0h7m-33 1h1m5 0h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h3m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m3 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m6 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m3 0h3m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h2m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m2 0h1m3 0h1m1 0h5m-23 1h1m1 0h5m5 0h3m2 0h1m1 0h1m2 0h2m2 0h5m-31 1h1m6 0h3m1 0h3m2 0h4m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m4 0h2m1 0h1m1 0h2m-31 1h1m2 0h2m1 0h2m1 0h4m2 0h3m1 0h2m3 0h1m2 0h5m-33 1h4m1 0h2m1 0h2m4 0h1m1 0h1m2 0h4m1 0h1m2 0h3m1 0h2m-33 1h2m1 0h1m3 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h7m3 0h2m-30 1h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m3 0h2m3 0h2m2 0h3m-31 1h1m2 0h1m2 0h1m2 0h1m3 0h2m5 0h3m1 0h3m1 0h2m-30 1h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m4 0h1m1 0h2m1 0h2m3 0h1m-32 1h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m5 0h5m2 0h2m1 0h4m-32 1h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h2m1 0h1m-30 1h3m5 0h1m3 0h3m3 0h3m1 0h1m3 0h4m-29 1h6m1 0h1m2 0h1m1 0h1m3 0h2m1 0h2m2 0h1m3 0h1m1 0h2m-33 1h3m2 0h1m4 0h1m1 0h2m1 0h2m3 0h1m2 0h2m4 0h2m1 0h1m-33 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h3m1 0h1m3 0h3m2 0h2m-32 1h1m2 0h3m6 0h3m1 0h1m1 0h5m1 0h1m3 0h1m1 0h1m-31 1h1m2 0h1m1 0h5m1 0h3m2 0h2m1 0h1m4 0h6m-22 1h3m3 0h1m1 0h6m1 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h3m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m2 0h3m1 0h4m1 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h2m4 0h1m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2m4 0h1m1 0h1m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h3m1 0h1m3 0h2m2 0h2m1 0h2m-31 1h1m5 0h1m2 0h1m4 0h2m5 0h1m1 0h2m1 0h1m1 0h3m-31 1h7m1 0h1m2 0h1m3 0h1m1 0h1m4 0h6m2 0h2"/></svg></div>
       <div class="qr-cap">Scan to verify</div>
       <div class="ghost">
-        <div class="ghost-img"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="-20.0 -88.6 729.3 1183.6" role="img" aria-label="The LoveQuay mark in navy"><defs><mask id="lqm1-marknavysvg" maskUnits="userSpaceOnUse" x="-675.8" y="-1000.0" width="2027.4" height="3000.0"><rect x="-675.8" y="-1000.0" width="2027.4" height="3000.0" fill="#fff"/><g fill="#000"><g transform="translate(125.70,78.00) scale(1.08402,0.69937)"><path fill-rule="evenodd" d="M131.8,0.0C133.5,-0.6 143.8,0.1 149.5,0.9C155.1,1.7 160.8,2.9 166.2,4.6C173.3,7.0 183.1,11.2 189.4,14.9C194.0,17.5 198.7,21.0 202.4,24.1C205.4,26.7 208.4,29.4 210.8,32.5C213.3,35.7 217.3,43.6 217.3,43.6C217.3,43.6 221.2,36.6 223.8,33.4C226.8,29.7 231.3,25.3 234.9,22.3C237.8,19.9 240.9,17.7 244.2,15.8C249.3,12.8 257.4,8.8 263.7,6.5C269.1,4.5 274.8,2.9 280.4,1.9C285.9,0.8 291.5,0.1 297.1,0.0C303.9,-0.1 312.5,0.5 319.4,1.9C325.8,3.1 332.0,4.9 338.0,7.4C344.7,10.2 353.2,15.2 358.4,18.6C361.4,20.5 364.1,22.7 366.8,25.1C371.7,29.5 379.1,37.0 384.4,43.6C389.8,50.4 395.2,59.0 399.3,65.9C402.4,71.3 405.2,76.9 407.6,82.6C411.3,91.2 415.7,103.5 418.8,113.3C421.3,121.5 423.4,129.9 425.3,138.3C427.7,149.6 430.2,164.7 431.8,176.4C433.0,185.7 434.0,195.0 434.5,204.3C435.6,223.8 436.4,256.9 435.5,283.2C434.4,311.3 431.7,340.9 428.0,369.5C424.2,400.4 418.6,432.9 412.3,464.3C405.5,497.5 397.0,532.4 388.1,565.5C379.5,597.6 369.8,629.5 359.3,661.1C348.4,694.2 335.9,728.6 323.1,761.4C310.6,793.3 297.3,824.8 283.2,856.1C266.2,893.8 235.5,952.8 225.6,975.9C222.9,982.2 219.0,991.3 218.2,995.4C217.9,996.9 218.2,1000.0 218.2,1000.0C218.2,1000.0 211.8,981.3 208.0,972.1C197.5,947.3 169.4,894.1 154.1,860.7C143.1,836.5 132.6,812.0 122.6,787.4C112.0,761.4 101.2,733.2 91.9,707.5C83.7,684.8 75.9,661.9 68.7,638.8C60.0,610.9 50.3,577.8 42.7,548.7C35.9,522.6 29.6,496.2 24.1,469.8C18.8,443.7 13.9,415.7 10.2,390.9C7.2,370.2 4.5,347.1 2.8,328.7C1.5,315.4 0.4,302.1 0.0,288.8C-0.7,265.4 -0.5,224.8 0.9,201.5C1.8,188.1 3.8,173.1 5.6,161.6C6.8,153.5 8.3,145.4 10.2,137.4C13.3,125.0 19.1,105.3 23.2,93.8C25.6,87.1 28.4,80.6 31.6,74.3C34.8,67.7 38.8,60.7 42.7,54.8C46.1,49.6 49.8,44.6 53.9,39.9C58.5,34.6 64.1,28.8 69.6,24.1C75.1,19.6 81.6,15.2 87.3,12.1C92.0,9.4 97.0,7.3 102.1,5.6C108.0,3.6 116.4,1.5 121.6,0.9C124.7,0.6 129.8,1.4 130.9,0.9C131.3,0.8 131.4,0.2 131.8,0.0Z"/></g></g><g fill="none" stroke="#fff" stroke-width="37.2" stroke-linecap="round"><path d="M348.0,-50.0 V420.0"/><path d="M510.2,-50.0 V420.0"/><path d="M348.0,91.0 H510.2"/><path d="M348.0,232.0 H510.2"/><path d="M348.0,373.0 H510.2"/></g></mask></defs><g mask="url(#lqm1-marknavysvg)"><g transform="translate(0.00,0.00) scale(1.54861,0.99910)"><path fill="#082A65" fill-rule="evenodd" d="M131.8,0.0C133.5,-0.6 143.8,0.1 149.5,0.9C155.1,1.7 160.8,2.9 166.2,4.6C173.3,7.0 183.1,11.2 189.4,14.9C194.0,17.5 198.7,21.0 202.4,24.1C205.4,26.7 208.4,29.4 210.8,32.5C213.3,35.7 217.3,43.6 217.3,43.6C217.3,43.6 221.2,36.6 223.8,33.4C226.8,29.7 231.3,25.3 234.9,22.3C237.8,19.9 240.9,17.7 244.2,15.8C249.3,12.8 257.4,8.8 263.7,6.5C269.1,4.5 274.8,2.9 280.4,1.9C285.9,0.8 291.5,0.1 297.1,0.0C303.9,-0.1 312.5,0.5 319.4,1.9C325.8,3.1 332.0,4.9 338.0,7.4C344.7,10.2 353.2,15.2 358.4,18.6C361.4,20.5 364.1,22.7 366.8,25.1C371.7,29.5 379.1,37.0 384.4,43.6C389.8,50.4 395.2,59.0 399.3,65.9C402.4,71.3 405.2,76.9 407.6,82.6C411.3,91.2 415.7,103.5 418.8,113.3C421.3,121.5 423.4,129.9 425.3,138.3C427.7,149.6 430.2,164.7 431.8,176.4C433.0,185.7 434.0,195.0 434.5,204.3C435.6,223.8 436.4,256.9 435.5,283.2C434.4,311.3 431.7,340.9 428.0,369.5C424.2,400.4 418.6,432.9 412.3,464.3C405.5,497.5 397.0,532.4 388.1,565.5C379.5,597.6 369.8,629.5 359.3,661.1C348.4,694.2 335.9,728.6 323.1,761.4C310.6,793.3 297.3,824.8 283.2,856.1C266.2,893.8 235.5,952.8 225.6,975.9C222.9,982.2 219.0,991.3 218.2,995.4C217.9,996.9 218.2,1000.0 218.2,1000.0C218.2,1000.0 211.8,981.3 208.0,972.1C197.5,947.3 169.4,894.1 154.1,860.7C143.1,836.5 132.6,812.0 122.6,787.4C112.0,761.4 101.2,733.2 91.9,707.5C83.7,684.8 75.9,661.9 68.7,638.8C60.0,610.9 50.3,577.8 42.7,548.7C35.9,522.6 29.6,496.2 24.1,469.8C18.8,443.7 13.9,415.7 10.2,390.9C7.2,370.2 4.5,347.1 2.8,328.7C1.5,315.4 0.4,302.1 0.0,288.8C-0.7,265.4 -0.5,224.8 0.9,201.5C1.8,188.1 3.8,173.1 5.6,161.6C6.8,153.5 8.3,145.4 10.2,137.4C13.3,125.0 19.1,105.3 23.2,93.8C25.6,87.1 28.4,80.6 31.6,74.3C34.8,67.7 38.8,60.7 42.7,54.8C46.1,49.6 49.8,44.6 53.9,39.9C58.5,34.6 64.1,28.8 69.6,24.1C75.1,19.6 81.6,15.2 87.3,12.1C92.0,9.4 97.0,7.3 102.1,5.6C108.0,3.6 116.4,1.5 121.6,0.9C124.7,0.6 129.8,1.4 130.9,0.9C131.3,0.8 131.4,0.2 131.8,0.0Z"/></g></g></svg></div>
+        <div class="ghost-img"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1145.0358 1138.9783" role="img" aria-label="The LoveQuay swimmer mark in navy"><path d="M 443.02082,42.555111 A 535,535 0 1 0 1102.0208,672.55511" fill="none" stroke="#082A65" stroke-width="88"/><path d="m 350.32565,301.75925 262.09822,-11.07659 q 39.15322,-2.05927 60.2192,33.56628 l 139.91565,230.48032 c -94.81309,-11.52272 -147.65647,42.17793 -203.48264,59.76627 -27.94012,7.78954 -53.27202,0.42862 -76.70284,-11.00486 L 649.48946,509.85661 579.66887,381.04053 352.92173,398.20297 a 48.239332,48.239332 0 0 1 -2.59608,-96.44372 z" fill="#082A65" style="stroke-width:1.00499"/><path style="fill:#082A65;stroke-width:0.919673" d="m 361.81184,572.66449 c -53.97411,0 -93.72575,23.75461 -126.02735,39.06835 -32.30162,15.31373 -53.20927,23.66022 -85.72851,13.76563 l -21.09375,-6.41797 a 454.03891,454.03891 0 0 0 13.90429,66.00781 c 48.92145,10.04526 91.50113,-5.69003 124.13672,-21.16211 35.77523,-16.96051 63.54833,-32.13281 94.8086,-32.13281 32.84163,0 57.17187,12.58899 88.89453,29.36133 31.72266,16.77234 70.81581,37.65039 123.63672,37.65039 52.82092,0 91.25573,-21.11868 121.87304,-37.89258 30.6173,-16.77391 53.3908,-29.11914 86.23242,-29.11914 31.5478,0 60.63343,15.09156 98.60743,31.80078 35.34908,15.55422 80.61574,30.92133 134.17772,20.96485 a 454.03891,454.03891 0 0 0 13.6211,-64.50782 l -19.7051,4.98438 c -38.55728,9.75181 -64.4102,0.62307 -98.66404,-14.44922 -34.25385,-15.07229 -74.35051,-37.92188 -128.03711,-37.92187 -52.39277,0 -90.49987,21.16039 -121.04101,37.89257 -30.54113,16.73218 -53.54403,29.1211 -87.06445,29.1211 -33.52042,0 -58.07494,-12.62953 -89.72461,-29.36328 -31.64967,-16.73375 -70.41386,-37.6504 -122.80664,-37.65039 z m 0,111.35937 c -49.41926,0 -86.409,21.51557 -115.48438,36.06836 -29.07538,14.55279 -46.59136,21.84571 -67.86328,16.34766 l -19.41211,-5.01563 a 454.03891,454.03891 0 0 0 33.55273,65.79492 c 33.4965,-0.32779 62.67369,-13.77576 86.26954,-25.58594 30.97612,-15.50414 55.9779,-28.48046 82.9375,-28.48046 27.76174,0 53.45468,12.2171 86.55859,28.38281 33.1039,16.16572 73.5775,35.67187 125.97266,35.67187 52.39517,0 90.68968,-20.07567 121.30664,-36.10937 30.61695,-16.0337 53.52592,-27.94531 86.79882,-27.94531 32.5541,0 60.16658,13.49498 93.21485,28.90039 25.11623,11.70791 55.20538,24.78494 89.67582,25.17383 a 454.03891,454.03891 0 0 0 33.2168,-64.98243 l -16.7403,4.06446 c -24.13823,5.86077 -43.91274,-1.98716 -75.34373,-16.63868 -31.431,-14.65152 -71.34315,-35.64648 -124.02344,-35.64648 -51.9615,0 -89.93311,20.11519 -120.47461,36.10937 -30.54147,15.9942 -53.68468,27.94532 -87.63085,27.94532 -33.94617,0 -61.54894,-12.52065 -94.03125,-28.38282 -32.48229,-15.86216 -69.88286,-35.67187 -118.5,-35.67187 z"/><circle cx="888.79138" cy="485.94421" r="105.52354" fill="#082A65" style="stroke-width:1.00499" transform="rotate(-1.5419195)"/></svg></div>
       </div>
     </div>
   </div>
 
-  <div class="mrz mono">IRLQY4KQ7M2RG&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>791102&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;LQY260418&lt;&lt;&lt;&lt;&lt;&lt;<br>TOONE&lt;&lt;PERRY&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+  <div class="mrz">
+    <span class="mrz-doc">Citizen Card<br>Carte de citoyen</span>
+  </div>
 </div>
 <div class="slot-cap">Front</div></div>
     <div class="slot">
@@ -280,21 +312,12 @@
   <svg class="guilloche" viewBox="0 0 684.8 432.0" preserveAspectRatio="none" aria-hidden="true" style="opacity:0.16"><use href="#guil"/></svg>
   <div class="signmark signmark--back" aria-hidden="true"><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="-4.0 -4.0 1082.2 236.3" role="img" aria-label="LOVEQUAY"><g fill="#082A65" fill-rule="evenodd"><g transform="translate(0.00,200.00) scale(1.16279) translate(0.27,-172.00)"><path d="M2.1,6.9C3.6,6.3 35.0,5.9 38.1,6.9C38.7,7.1 39.5,7.6 39.7,7.9C40.8,9.9 41.5,56.7 41.8,75.7C42.0,87.5 42.6,106.2 41.8,111.2C41.6,112.3 40.8,113.6 40.8,114.3C40.8,115.1 41.6,116.4 41.8,117.5C42.3,120.5 41.8,132.9 41.8,132.9C41.8,132.9 88.3,132.4 95.3,133.4C96.6,133.6 98.9,134.4 99.0,134.5C99.1,134.6 99.9,142.2 100.1,146.1C100.3,153.1 99.5,172.6 99.5,172.6C99.5,172.6 54.4,174.4 37.1,174.7C26.5,174.9 8.3,175.7 5.3,174.7C4.5,174.4 3.4,173.6 3.2,173.1C1.4,169.6 2.4,87.1 1.6,61.9C1.3,52.0 0.2,41.6 0.0,32.3C-0.2,24.4 -0.5,9.4 0.0,8.5C0.1,8.2 1.2,7.7 1.6,7.4C1.8,7.3 1.9,7.0 2.1,6.9Z"/></g><g transform="translate(123.75,200.00) scale(1.16279) translate(-123.00,-172.00)"><path d="M142.4,1.6C144.5,0.7 205.8,0.1 210.7,2.1C212.1,2.7 213.3,4.5 214.4,5.8C218.3,10.8 230.3,25.9 233.5,37.1C238.7,55.6 238.4,123.2 234.0,138.2C232.0,145.0 225.2,151.0 222.3,156.2C220.5,159.4 218.8,164.5 217.6,166.2C217.1,166.8 216.6,167.5 216.0,167.8C212.5,169.3 154.8,171.8 150.3,169.4C146.8,167.5 130.9,144.1 127.6,133.4C124.2,122.5 127.0,97.5 126.0,88.4C125.7,85.4 124.7,82.4 124.4,79.4C123.6,70.6 121.7,47.6 124.4,36.5C126.9,26.0 140.2,4.5 141.9,2.1C142.0,1.9 142.2,1.7 142.4,1.6ZM162.0,42.4C162.0,42.4 192.7,42.0 193.2,42.4C193.3,42.4 193.7,43.0 193.8,43.4C195.0,48.3 197.4,123.4 196.4,128.1C196.3,128.5 196.0,129.1 195.9,129.2C195.4,129.5 164.6,129.2 164.6,129.2C164.6,129.2 162.3,84.2 162.0,68.3C161.8,59.8 162.0,45.0 162.0,42.9C162.0,42.7 162.0,42.4 162.0,42.4Z"/></g><g transform="translate(263.72,200.00) scale(1.16279) translate(-254.60,-172.00)"><path d="M330.3,1.1C331.9,0.4 370.0,1.1 370.0,1.1C370.0,1.1 334.6,169.9 334.6,169.9C334.6,169.9 294.6,171.1 293.3,170.5C293.0,170.3 292.5,169.5 292.2,168.9C288.4,160.0 254.3,11.5 254.6,3.7C254.7,3.1 255.2,2.1 255.2,2.1C255.2,2.1 295.4,2.6 295.4,2.6C295.4,2.6 307.7,96.5 310.7,104.8C311.1,105.8 312.3,107.5 312.3,107.5C312.3,107.5 328.1,5.0 329.8,1.6C329.9,1.4 330.1,1.1 330.3,1.1Z"/></g><g transform="translate(404.90,200.00) scale(1.16279) translate(-392.76,-172.00)"><path d="M404.4,0.0C406.8,-1.0 485.9,-1.3 489.1,0.0C489.6,0.2 490.0,0.7 490.2,1.1C491.0,3.1 489.7,39.2 489.7,39.2C489.7,39.2 486.2,40.0 484.4,40.2C476.5,41.1 435.2,40.8 435.2,40.8C435.2,40.8 435.5,50.7 435.2,54.0C435.0,55.8 434.2,57.5 434.1,59.3C434.0,61.3 434.2,65.4 434.6,66.2C434.8,66.6 435.3,67.1 435.7,67.2C437.8,68.1 474.9,67.8 474.9,67.8C474.9,67.8 474.9,105.9 474.9,105.9C474.9,105.9 435.2,106.9 435.2,106.9C435.2,106.9 433.9,124.4 434.6,127.6C434.9,128.7 435.9,130.6 436.2,130.8C437.3,131.5 487.6,130.2 490.2,131.3C490.6,131.5 491.1,132.0 491.3,132.3C491.7,133.3 491.7,138.0 491.8,140.8C492.0,147.8 491.8,171.0 491.8,171.0C491.8,171.0 455.8,172.0 438.9,172.0C423.7,172.1 393.3,171.5 393.3,171.5C393.3,171.5 392.6,94.1 392.8,63.0C392.9,42.3 393.9,1.1 393.9,1.1C393.9,1.1 403.1,0.9 403.9,0.5C404.1,0.4 404.2,0.1 404.4,0.0Z"/></g><g transform="translate(527.16,200.00) scale(1.16279) translate(-514.64,-172.00)"><path d="M540.5,1.1C542.6,0.2 600.8,-1.8 606.1,1.1C610.0,3.1 622.9,24.6 625.2,28.6C625.6,29.3 626.1,29.9 626.3,30.7C628.1,38.3 630.1,128.7 626.3,142.4C625.2,146.4 619.9,153.0 619.9,153.0C619.9,153.0 641.6,177.9 641.6,177.9C641.6,177.9 619.9,195.9 619.9,195.9C619.9,195.9 604.0,174.4 598.7,172.0C591.5,168.8 543.9,174.7 538.9,172.0C535.1,170.0 522.0,152.9 518.8,142.4C513.1,123.9 513.4,48.4 518.8,30.7C521.6,21.4 531.9,9.6 535.7,5.3C537.0,3.9 539.2,2.3 540.0,1.6C540.2,1.4 540.3,1.2 540.5,1.1ZM567.5,40.2C568.2,39.9 576.3,39.5 578.1,40.2C580.1,41.1 585.9,46.4 587.1,49.2C589.6,55.2 587.9,90.8 587.6,104.8C587.5,111.7 587.9,122.6 586.6,125.5C585.6,127.6 580.7,132.0 578.6,132.9C576.5,133.8 569.2,134.1 567.5,133.4C565.6,132.7 559.3,127.0 558.0,123.9C554.9,116.6 555.1,55.8 558.0,49.2C559.1,46.5 565.8,41.9 567.0,40.8C567.1,40.6 567.3,40.3 567.5,40.2Z"/></g><g transform="translate(681.80,200.00) scale(1.16279) translate(-649.20,-172.00)"><path d="M655.9,1.1C657.3,0.5 685.0,0.2 688.7,1.1C689.5,1.2 690.7,1.9 690.8,2.1C691.7,3.5 686.6,113.2 690.3,123.3C691.4,126.2 694.7,129.0 696.7,130.8C698.1,132.0 700.3,133.7 701.4,133.9C702.7,134.2 706.8,133.7 708.3,132.9C710.1,132.0 713.9,127.8 715.2,126.0C715.9,124.9 716.5,123.6 716.8,122.3C718.9,111.8 715.1,6.6 716.8,2.6C717.0,2.2 717.5,1.8 717.8,1.6C718.7,1.2 723.1,1.1 725.8,1.1C732.4,0.9 754.9,1.6 754.9,1.6C754.9,1.6 761.8,119.3 755.4,141.3C752.2,152.4 738.8,168.0 736.4,171.0C736.1,171.4 735.7,171.9 735.3,172.0C734.4,172.4 730.0,172.5 727.4,172.6C717.3,172.9 676.9,175.0 672.3,172.6C668.6,170.6 655.4,153.0 652.2,142.4C646.8,124.7 650.0,47.4 651.7,40.2C651.8,39.5 652.6,38.9 652.7,38.1C653.2,35.9 651.8,27.5 651.7,22.2C651.5,15.8 652.2,1.6 652.2,1.6C652.2,1.6 655.0,1.7 655.4,1.6C655.5,1.5 655.7,1.1 655.9,1.1Z"/></g><g transform="translate(815.45,200.00) scale(1.16279) translate(-781.40,-172.00)"><path d="M814.2,1.1C815.8,0.4 859.2,1.6 859.2,1.6C859.2,1.6 892.0,172.0 892.0,172.0C892.0,172.0 857.1,172.0 857.1,172.0C857.1,172.0 850.6,133.1 848.6,128.6C848.2,127.8 847.4,126.8 847.0,126.5C846.5,126.2 844.9,126.1 843.8,126.0C840.3,125.8 824.8,127.1 824.8,127.1C824.8,127.1 815.8,172.0 815.8,172.0C815.8,172.0 781.4,172.0 781.4,172.0C781.4,172.0 783.4,154.1 784.5,150.9C784.9,149.9 786.1,148.7 786.1,148.2C786.2,147.8 785.6,146.8 785.6,146.1C785.5,144.0 786.8,137.9 787.7,133.9C788.6,130.0 790.0,126.2 790.9,122.3C792.5,114.8 793.9,101.6 795.7,92.6C797.0,85.7 800.4,74.8 800.4,72.0C800.4,71.3 799.9,70.6 799.9,69.9C799.8,64.0 812.2,4.4 813.7,1.6C813.8,1.4 814.0,1.1 814.2,1.1ZM836.4,67.8C836.4,67.8 842.1,92.7 841.7,94.8C841.6,95.3 840.9,96.2 840.7,96.3C840.1,96.6 831.1,96.3 831.1,96.3C831.1,96.3 836.2,70.5 836.4,68.3C836.4,68.1 836.4,67.8 836.4,67.8Z"/></g><g transform="translate(951.05,200.00) scale(1.16279) translate(-894.10,-172.00)"><path d="M895.2,1.1C896.6,0.5 927.4,0.3 928.5,1.1C929.8,1.9 942.3,30.1 943.9,35.5C944.2,36.7 944.0,38.2 944.4,39.2C944.9,40.3 947.1,42.9 947.1,42.9C947.1,42.9 964.8,1.9 966.1,1.1C967.3,0.3 1000.0,1.6 1000.0,1.6C1000.0,1.6 971.5,63.3 966.6,90.0C962.1,114.8 966.6,172.0 966.6,172.0C966.6,172.0 932.2,173.6 929.6,172.6C928.8,172.3 927.8,171.3 927.5,170.5C925.7,166.2 932.0,113.0 927.5,88.9C922.8,64.2 900.5,19.8 896.2,8.5C895.5,6.5 894.1,3.3 894.1,2.6C894.1,2.4 894.5,1.8 894.7,1.6C894.8,1.4 895.0,1.1 895.2,1.1Z"/></g></g></svg></div>
 
-  <!-- A microtext band rather than a magnetic stripe. A stripe that encoded
-       nothing would be a prop, and this card already promises on its own face
-       not to claim more than it is. Microtext is a real anti-copy feature:
-       it survives a press and dies in a photocopier. -->
-  <div class="microband" aria-hidden="true">
-    <span>REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; REPUBLIC OF LOVEQUAY &middot; </span>
-  </div>
+  <img class="back-word" src="../assets/brand/lockup-republic-signred-2000.png" alt="LoveQuay Republic">
 
   <div class="back-body">
     <h3>Anyone may check this card.</h3>
-    <p>Scan the code on the front, or type the number at
-       <strong>lovequay.com/verify.html</strong>. It reads as valid for exactly
-       as long as the subscription behind it is paid &mdash; which is why there
-       is no expiry date printed anywhere on it. The check answers valid or not
-       valid and nothing else: no name, no address, no holder.</p>
+    <p>Scan the code on the front, or type the number, at
+       <strong>lovequay.com/verify.html</strong>.</p>
 
     <div class="article">
       <span class="article-no">Article One</span>
@@ -305,27 +328,26 @@
   </div>
 
   <div class="notes">
-    <div class="note">
-      <span class="note-h">What this is</span>
-      <p>A receipt for an annual subscription and a name on a mailbox. It is not
-         a licence, a permit, or a ticket.</p>
-    </div>
-    <div class="note">
-      <span class="note-h">If it stops working</span>
-      <p>The card reads as not valid once the subscription lapses. There is
-         nothing else to cancel and nothing to return.</p>
+    <div class="note" style="flex:1">
+      <span class="note-h">Home water &middot; Lake Ontario</span>
+      <p>The Republic swims the Toronto shore of Lake Ontario &mdash; easternmost
+         of the Great Lakes, fed by the Niagara and draining to the
+         St.&nbsp;Lawrence. Cold for most of the year, and open to anyone who
+         comes down to it.</p>
     </div>
   </div>
 
   <div class="sig">
-    <div class="sig-line"><span class="mono">LQ-4KQ7-M2RG</span></div>
-    <div class="sig-cap">Signature of holder</div>
+    <div class="sig-main">
+      <div class="sig-line"><span class="mono">&nbsp;</span></div>
+      <div class="sig-cap">Signature of holder</div>
+    </div>
+    <img class="back-sign" src="../assets/brand/republic-sign-icons.png" alt="LoveQuay Republic signs">
   </div>
 
   <footer class="back-foot">
     <span>Issued by the Republic of LoveQuay &middot; Toronto</span>
     <span>If found, hand to any Friend of Love Quay</span>
-    <span>Not a government document &middot; no legal status</span>
   </footer>
 </div>
 <div class="slot-cap">Back</div></div>
