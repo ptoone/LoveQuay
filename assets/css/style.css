@@ -505,6 +505,37 @@ a { text-decoration-thickness: .07em; text-underline-offset: .18em; }
 .lq-faq__a p:last-child { margin-bottom: 0; }
 .lq-faq__a a { color: var(--lq-blue); font-weight: 600; }
 
+/* Spend breakdown — labelled bars, one highlight colour for the part that stays
+   in the community, one base colour for everything the service costs. */
+.spend__row { margin: 0 0 1.15rem; }
+.spend__row:last-child { margin-bottom: 0; }
+.spend__head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1rem; margin-bottom: .45rem;
+}
+.spend__label { font-family: var(--lq-display); font-weight: 600; color: var(--lq-navy); }
+.spend__sub {
+  display: block; font-family: var(--lq-body); font-weight: 400;
+  font-size: .85rem; color: var(--lq-muted); margin-top: .1rem;
+}
+.spend__amt {
+  font-family: var(--lq-display); font-weight: 700; color: var(--lq-navy);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.spend__track {
+  height: 13px; border-radius: 7px; overflow: hidden;
+  background: rgba(8, 42, 101, .08);
+}
+.spend__bar { height: 100%; border-radius: 7px; background: var(--lq-basin); min-width: 3px; }
+.spend__row--keep .spend__bar { background: var(--lq-sign); }
+.spend__row--keep .spend__amt,
+.spend__row--keep .spend__label { color: var(--lq-sign); }
+.spend__total {
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-family: var(--lq-display); font-weight: 700; color: var(--lq-navy);
+  border-top: 1px solid rgba(8, 42, 101, .12); margin-top: 1.3rem; padding-top: 1rem;
+}
+
 /* Pull quote */
 .pullquote {
   font-family: var(--lq-display); font-weight: 700;
