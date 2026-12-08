@@ -20,6 +20,8 @@
     .mono{ font-family:'Roboto Mono', monospace; font-weight:500; font-size:20.9px; fill:#082A65; }
     .cap{ font-family:Inter, sans-serif; font-weight:700; font-size:11.68px;
            letter-spacing:2.4px; fill:#4D6B96; text-transform:uppercase; }
+    .passport{ font-family:Inter, sans-serif; font-weight:700; font-size:10px;
+           letter-spacing:1.2px; fill:#082A65; text-transform:uppercase; }
     .scan{ font-family:Inter, sans-serif; font-weight:700; font-size:15px;
             letter-spacing:2px; fill:#082A65; text-transform:uppercase; }
     .qrhint{ font-family:Inter, sans-serif; font-weight:700; font-size:12px;
@@ -53,7 +55,7 @@
   </linearGradient>
 
   <linearGradient id="holo" gradientUnits="userSpaceOnUse"
-      x1="20.0" y1="255.58736224666512" x2="170.0" y2="307.5873622466651">
+      x1="20.0" y1="273.5873622466651" x2="170.0" y2="325.5873622466651">
     <stop offset="0"    stop-color="#7CE7D8"/>
     <stop offset="0.2"  stop-color="#9EC8FF"/>
     <stop offset="0.4"  stop-color="#C9A8FF"/>
@@ -106,18 +108,18 @@
         fill="url(#portbg)" stroke="#A9C9EC" stroke-width="1"/>
   <svg x="53.0" y="128.58736224666512" width="84" height="84"
        viewBox="0 0 1145.0358 1138.9783" opacity="0.16"><use xlink:href="#swim-navy"/></svg>
-  <text class="cap" x="95.0" y="231.58736224666512" text-anchor="middle">Photo</text>
+  <text class="passport" x="95.0" y="259.5873622466651" text-anchor="middle">Passport / Passeport</text>
 
   <!-- holo / OVD patch -->
   <g>
-    <clipPath id="holoclip"><rect x="20.0" y="255.58736224666512" width="150.0" height="52.0" rx="4"/></clipPath>
+    <clipPath id="holoclip"><rect x="20.0" y="273.5873622466651" width="150.0" height="52.0" rx="4"/></clipPath>
     <g clip-path="url(#holoclip)">
-      <rect x="20.0" y="255.58736224666512" width="150.0" height="52.0" fill="url(#holo)" opacity="0.55"/>
-      <rect x="20.0" y="255.58736224666512" width="150.0" height="52.0" fill="url(#holostripe)"/>
-      <svg x="81.0" y="267.5873622466651" width="28" height="28"
+      <rect x="20.0" y="273.5873622466651" width="150.0" height="52.0" fill="url(#holo)" opacity="0.55"/>
+      <rect x="20.0" y="273.5873622466651" width="150.0" height="52.0" fill="url(#holostripe)"/>
+      <svg x="81.0" y="285.5873622466651" width="28" height="28"
            viewBox="0 0 1145.0358 1138.9783" opacity="0.85"><use xlink:href="#swim-navy"/></svg>
     </g>
-    <rect x="20.0" y="255.58736224666512" width="150.0" height="52.0" rx="4"
+    <rect x="20.0" y="273.5873622466651" width="150.0" height="52.0" rx="4"
           fill="none" stroke="#A9C9EC" stroke-width="1"/>
   </g>
 
