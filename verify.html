@@ -46,20 +46,38 @@
 
 <main id="main">
 
-<section class="section section--navy" style="padding-top:calc(var(--lq-nav-h) + 3.5rem)">
-  <div class="container">
+<header class="hero hero--short">
+  <div class="hero__media">
+    <picture>
+      <source type="image/webp" srcset="assets/img/love-sign-pair-640.webp 640w, assets/img/love-sign-pair-960.webp 960w, assets/img/love-sign-pair-1440.webp 1440w" sizes="100vw">
+      <img src="assets/img/love-sign-pair-1440.jpg" srcset="assets/img/love-sign-pair-640.jpg 640w, assets/img/love-sign-pair-960.jpg 960w, assets/img/love-sign-pair-1440.jpg 1440w" sizes="100vw" alt="Two people in sunglasses in front of the weathered white LOVE sign with its red letters, the harbour beyond" width="1440" height="1080" fetchpriority="high" decoding="async" style="object-position:50% 38%">
+    </picture>
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="container hero__inner">
     <div class="row">
       <div class="col-lg-8">
         <p class="eyebrow eyebrow--light">The LoveQuay Republic</p>
-        <div class="rule rule--light"></div>
-        <h1 style="color:#fff">Check a citizen card.</h1>
-        <p class="mt-3" style="color:rgba(255,255,255,.86);font-size:clamp(1.05rem,1.5vw,1.28rem)">
-          Type the number from the front of the card, or scan the code on the back.
-          The answer comes from the register of issued cards.</p>
+        <h1>Check a citizen card.</h1>
+        <p class="mt-3">Type the number from the front of the card, or scan the code on the
+          back. The answer comes from the register of issued cards.</p>
       </div>
     </div>
   </div>
-</section>
+</header>
+
+<!-- ====================== REPUBLIC TABS ====================== -->
+<nav class="lq-subnav" aria-label="The LoveQuay Republic">
+  <div class="container">
+    <ul class="lq-subnav__scroll">
+      <li><a class="lq-subnav__link" href="republic.html">The Republic</a></li>
+      <li><a class="lq-subnav__link" href="anthem.html">Anthem</a></li>
+      <li><a class="lq-subnav__link" href="citizenship.html">Citizenship</a></li>
+      <li><a class="lq-subnav__link" href="citizenship-swim-safety-test.html">Swim-safety test</a></li>
+      <li><a class="lq-subnav__link" href="verify.html" aria-current="page">Check a card</a></li>
+    </ul>
+  </div>
+</nav>
 
 <section class="section">
   <div class="container">
@@ -122,25 +140,28 @@
   </div>
 </section>
 
-<section class="section section--sand">
+<!-- ====================== JOIN / BECOME A CITIZEN ====================== -->
+<section class="section section--navy">
   <div class="container">
-    <div class="row g-5">
-      <div class="col-lg-6">
-        <p class="eyebrow">Haven't got one?</p>
-        <div class="rule"></div>
-        <h2>You don't need one.</h2>
-        <p class="lead-lg mt-4">Swimming is free and always will be &mdash; that is the whole
-          point of the place. A card is for people who want to fund the work and hold an
-          <span style="white-space:nowrap">&#64;lovequay.com</span> address.</p>
-        <p class="mb-0"><a class="btn btn-navy" href="citizenship.html">What citizenship is</a></p>
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-7">
+        <p class="eyebrow eyebrow--light">Haven't got a card?</p>
+        <div class="rule rule--light"></div>
+        <h2 style="color:#fff">You don't need one to swim.</h2>
+        <p class="lead-lg mt-4" style="color:rgba(255,255,255,.88)">Swimming is free and always
+          will be &mdash; that is the whole point of the place. A card is for people who want to fund
+          the work and hold an <span style="white-space:nowrap">&#64;lovequay.com</span> address.</p>
+        <p class="mb-0" style="color:rgba(255,255,255,.78)"><strong style="color:#fff">If you do
+          want in, do the citizenship test first.</strong> It is free, open-book and about ten
+          minutes, all of it swim safety &mdash; the right way in.</p>
       </div>
-      <div class="col-lg-6">
-        <p class="eyebrow">Free</p>
-        <div class="rule"></div>
-        <h2>Be a Friend instead.</h2>
-        <p class="lead-lg mt-4">Friends of Love Quay costs nothing, asks nothing, and is how the
-          pier actually gets cleaned.</p>
-        <p class="mb-0"><a class="btn btn-outline-navy" href="friends.html">Friends of Love Quay</a></p>
+      <div class="col-lg-5">
+        <div class="lq-join__actions">
+          <a class="btn btn-sign btn-lg" href="citizenship-swim-safety-test.html">Take the citizenship test</a>
+          <a class="btn btn-lake btn-lg" href="https://www.thexyz.com/account/store/hosted-email/lovequay-republic?aff=207&amp;currency=2" target="_blank" rel="noopener noreferrer">Become a citizen &mdash; $40 a year</a>
+          <a class="btn btn-ghost" href="friends.html">Be a Friend instead &mdash; free</a>
+        </div>
+        <p class="lq-join__note"><a href="citizenship.html" style="color:rgba(255,255,255,.82);text-decoration:underline;text-underline-offset:3px">What citizenship is &rarr;</a></p>
       </div>
     </div>
   </div>

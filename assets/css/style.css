@@ -1085,3 +1085,53 @@ a { text-decoration-thickness: .07em; text-underline-offset: .18em; }
 .quiz-review__yours { color: var(--lq-red); font-size: .94rem; margin: 0 0 .3rem; }
 .quiz-review__right { font-weight: 600; margin: 0 0 .4rem; }
 .quiz-review__why { font-size: .94rem; color: var(--lq-muted); margin: 0; }
+
+/* ==========================================================================
+   Republic sub-navigation (tabs) + join call-to-action
+   A sticky pill bar that links the Republic-family pages and scrolls
+   horizontally on small screens. Added for the Republic / Anthem / Citizenship
+   / Swim-safety test / Check-a-card set.
+   ========================================================================== */
+.lq-subnav {
+  position: sticky; top: var(--lq-nav-h); z-index: 1030;
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: saturate(150%) blur(10px);
+          backdrop-filter: saturate(150%) blur(10px);
+  border-bottom: 1px solid rgba(8, 42, 101, .10);
+}
+.lq-subnav__scroll {
+  display: flex; gap: .4rem; align-items: center;
+  margin: 0; padding: .6rem 0; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.lq-subnav__scroll::-webkit-scrollbar { display: none; }
+.lq-subnav__scroll > li { flex: 0 0 auto; }
+.lq-subnav__link {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  padding: .5rem 1rem; border-radius: 999px;
+  font-family: var(--lq-display); font-weight: 600; font-size: .95rem;
+  letter-spacing: .01em; color: var(--lq-navy); text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.lq-subnav__link:hover,
+.lq-subnav__link:focus-visible { background: var(--lq-sand); color: var(--lq-navy); }
+.lq-subnav__link[aria-current="page"] {
+  background: var(--lq-navy); color: #fff;
+  box-shadow: 0 8px 20px -12px rgba(8, 42, 101, .9);
+}
+.lq-subnav__link[aria-current="page"]:hover,
+.lq-subnav__link[aria-current="page"]:focus-visible { background: var(--lq-navy-deep); color: #fff; }
+
+/* red action button, used on the dark join band */
+.btn-sign { background: var(--lq-sign); color: #fff; box-shadow: 0 12px 28px -14px rgba(254, 1, 15, .8); }
+.btn-sign:hover, .btn-sign:focus { background: var(--lq-red); color: #fff; }
+
+/* join call-to-action band */
+.lq-join__actions { display: flex; flex-direction: column; gap: .9rem; }
+.lq-join__actions .btn { width: 100%; justify-content: center; }
+.lq-join__note { color: rgba(255, 255, 255, .62); font-size: .9rem; margin: .25rem 0 0; }
+@media (min-width: 992px) {
+  .lq-join__actions { max-width: 340px; margin-left: auto; }
+}

@@ -118,6 +118,19 @@
     });
   });
 
+  /* --- Republic tabs: centre the current page's tab on narrow screens ---
+     The pill bar scrolls horizontally when it overflows; the active page can
+     be the last pill and sit off the right edge. Nudge the scroller (not the
+     page) so the current tab is in view. */
+  var subScroll = document.querySelector(".lq-subnav__scroll");
+  if (subScroll) {
+    var activeTab = subScroll.querySelector('[aria-current="page"]');
+    if (activeTab) {
+      var target = activeTab.offsetLeft - (subScroll.clientWidth - activeTab.offsetWidth) / 2;
+      subScroll.scrollLeft = Math.max(0, target);
+    }
+  }
+
   /* --- Close the mobile menu after tapping a link ---------------------- */
   var menu = document.getElementById("lqMenu");
   if (menu) {
