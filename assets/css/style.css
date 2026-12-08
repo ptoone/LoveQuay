@@ -430,6 +430,15 @@ a { text-decoration-thickness: .07em; text-underline-offset: .18em; }
    the bottom. */
 .card-lq--inline { height: auto; }
 
+/* Same hazard, caught automatically: when two or more cards (or a card and a
+   notice) are stacked down ONE column, height:100% makes each fill the whole
+   stretched column and overflow into the sections below. Cards laid out as a
+   row each sit in their own column, so they are never siblings here and keep
+   their equal-height behaviour. */
+.card-lq:has(~ .card-lq),
+.card-lq:has(~ .notice),
+.card-lq ~ .card-lq { height: auto; }
+
 .card-icon {
   width: 46px; height: 46px; border-radius: 13px;
   display: grid; place-items: center; margin-bottom: 1.1rem;
@@ -470,6 +479,31 @@ a { text-decoration-thickness: .07em; text-underline-offset: .18em; }
 .notice--light { background: rgba(255, 255, 255, .07); border-left-color: #FF7A6E; }
 .notice--light h3 { color: #FF9E95; }
 .notice--light p { color: rgba(255, 255, 255, .8); }
+
+/* FAQ — a plain <details> accordion, no script, styled to the system. */
+.lq-faq { max-width: 820px; border-top: 1px solid rgba(8, 42, 101, .12); }
+.lq-faq__item { border-bottom: 1px solid rgba(8, 42, 101, .12); }
+.lq-faq__q {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem;
+  font-family: var(--lq-display); font-weight: 600;
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem); line-height: 1.35;
+  color: var(--lq-navy); padding: 1.15rem 0;
+  transition: color .2s ease;
+}
+.lq-faq__q::-webkit-details-marker { display: none; }
+.lq-faq__q:hover, .lq-faq__item[open] > .lq-faq__q { color: var(--lq-blue); }
+.lq-faq__q::after {
+  content: "+"; flex: none; color: var(--lq-blue);
+  font-family: var(--lq-body); font-weight: 400; font-size: 1.6rem; line-height: 1;
+}
+.lq-faq__item[open] > .lq-faq__q::after { content: "\2212"; }
+.lq-faq__q:focus-visible { outline: 3px solid rgba(0, 86, 184, .4); outline-offset: 4px; border-radius: 4px; }
+.lq-faq__a { padding: 0 0 1.3rem; max-width: 68ch; }
+.lq-faq__a > :first-child { margin-top: 0; }
+.lq-faq__a p { margin: 0 0 .75rem; color: var(--lq-muted); }
+.lq-faq__a p:last-child { margin-bottom: 0; }
+.lq-faq__a a { color: var(--lq-blue); font-weight: 600; }
 
 /* Pull quote */
 .pullquote {
@@ -1130,8 +1164,19 @@ a { text-decoration-thickness: .07em; text-underline-offset: .18em; }
 
 /* join call-to-action band */
 .lq-join__actions { display: flex; flex-direction: column; gap: .9rem; }
-.lq-join__actions .btn { width: 100%; justify-content: center; }
+/* Uniform height so the stack reads as one block even though the ghost button
+   is not btn-lg; inline-flex centres the label whether it is one line or two. */
+.lq-join__actions .btn {
+  width: 100%;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  text-align: center;
+}
 .lq-join__note { color: rgba(255, 255, 255, .62); font-size: .9rem; margin: .25rem 0 0; }
 @media (min-width: 992px) {
-  .lq-join__actions { max-width: 340px; margin-left: auto; }
+  /* Wide enough that the longest label ("Become a citizen — $40 a year", ~368px)
+     sits on one line instead of orphaning "year" onto a second row. */
+  .lq-join__actions { max-width: 390px; margin-left: auto; }
 }

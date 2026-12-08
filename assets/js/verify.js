@@ -54,6 +54,12 @@
     head.textContent = s[1];
     body.textContent = extra ? s[2] + ' ' + extra : s[2];
     idOut.textContent = cardId || '';
+    // Bring the verdict into view — on a phone it can sit below the fold, and
+    // whoever just checked a card at the water needs to see the answer, not go
+    // hunting for it. Wait a frame so the layout has settled first.
+    requestAnimationFrame(function () {
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
   }
 
   function hide() {
