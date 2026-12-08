@@ -79,6 +79,7 @@ PAIRS = [
     ("steve", "rhyzome"),
     ("perry", "alex"),
     ("perry", "rhyzome"),
+    ("alex", "rhyzome"),
 ]
 # Also written as certificate-citizen.svg, the name the print sheet links to.
 PRIMARY = ("steve", "perry")
